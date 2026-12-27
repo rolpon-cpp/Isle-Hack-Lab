@@ -2,6 +2,8 @@
 
 <p align="center"><b>Learn the hacking puzzle of the Roblox game Isle, until you can do it before the oxygen runs out.</b></p>
 
+<p align="center"><a href="https://rolpon-cpp.github.io/Isle-Hack-Lab/practice.html"><img src="art/play.png" alt="Play in your browser" width="380"></a></p>
+
 <p align="center">
 <a href="#play">Play</a> &nbsp;·&nbsp; <a href="GUIDE.md">Guide</a> &nbsp;·&nbsp; <a href="#the-solver-beta">Solver (beta)</a> &nbsp;·&nbsp; <a href="#how-it-works">How it works</a>
 </p>
@@ -13,7 +15,9 @@ Somewhere below the island is a lab. Its doors and crates are locked with a numb
 <p align="center"><img src="art/demo.gif" alt="The coach of the practice game plays a Level 3 puzzle" width="80%"></p>
 
 ## Play
-Download the project (green button "Code", then "Download ZIP") and open **`practice.html`** with a double click. It is one file: nothing to install, no account, works offline, nothing is sent anywhere. It runs on phones too.
+**[Open the practice game](https://rolpon-cpp.github.io/Isle-Hack-Lab/practice.html)**. Nothing to install, no account, runs on phones too, and the game sends nothing anywhere.
+
+To play offline, download the project (green button "Code", then "Download ZIP") and open `practice.html` with a double click. It is one file.
 
 | | |
 |---|---|
@@ -65,7 +69,8 @@ A program for Windows that looks at the puzzle on the screen, works out the hidd
 | Drawn puzzles in 12 screen shapes, also 21:9, 32:9, 4:3 and 16:10 | all read |
 | Against the practice page in 7 window sizes (page kept in memory, no real mouse) | 45 of 46 solved |
 | Random formulas with 3, 4 and 5 boxes, 200 each | 199 of 200 solved each |
-| This version with a real mouse, and on a second computer | **not tried yet**, that is why it is a beta |
+| This version with the real mouse, first start included | tried by hand on one Windows 11 computer: works, nothing measured |
+| On a second computer | **not tried yet**, that is why it is a beta |
 | Practice page | Chrome and Edge engine, 9 window sizes, one phone. Firefox and Safari not tried |
 
 ## How it works
