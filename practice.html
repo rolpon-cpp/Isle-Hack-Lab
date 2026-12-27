@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<!-- This page was written by Claude Opus 5.6. One file, works offline, sends nothing anywhere. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isle Hack Lab: practice</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAFoElEQVR4nOWbX2xTVRzHv+f0tmvTrms3LCx0c8IwQIL8CVGIThJJSIx/FkV4Qg170GXBZJH4og+EB+VBXPZgpi5m8U8kioCK2R6IDwojiwZl/DFBxsIojcOy9Xajo+1te48PpTA493Rs6z23G5+n9vy553e+997f+XPPj2AKPg34VusULwNoALAcwAIA9qnqWUQawAiACwBOUB1HmiOxM4UqEFHGx9W+p6mOD0DwZJGNlAvDSZ3i3V3DseNG2ZwAbcGgy5meaAdhb5hvnUQY6Uza3a1vh8OJycl3CdBRW+GHhh6AbJBrnRwYWB9x4LmW0JiaT6P5H23BoItp6J6vnQcAArKRaehuCwZd+bTbAjjTE+0EZKM1psmDgGx0pifa7/wH0LHItwnAr6JKakBBf1MV2BYPXEvLYHNQUVFLyWo6EoMpkGNxrOkahT+SEZbVCTbtGo4dzwmw0Ncr8vanGr3Q9geheEqz0yIycR3O3WGsOzouKtLbci3WQG6N8/1GJU41eqF/UltgsCxxGKA0h8Qi6GQ1vTXJ4VADCrT9wbnbeQAgQPKjINSAYpxP2VaK3AyPo7+pas499kYoHor+pipRdgNFbnrLwbZ4TDNKNgX6slxBbm7P4VpaZlgjq+k4vWcYQwej0MazxbFwlji8NtRtr8TavdWGI5SoLwCqFAgWNqKh7vSeYVz8/PoMTTUHbTx726b1+xZz+QWG7ekP6EMHo9OtIo2Z2DZtAUrlsTdiJrbNfTc/SwQD5OzxLivDwy/5i3KtKz+oGB9IFeVa92KiAE6semdRUa6lnk+YJsAD/wo88AKY9gpMhDQMfjO9YWlRgwfuWgeXrqdZscziME0A9XwCv7eG7ru8zUHReG4ll56+oSNyMl5M0+6iZF6Bmhcr4Kzk78flQ1FkbuqmtVsyAizbabgkweCXo6a2WxIC+Fa68NDjbi595M+bUP9OGNQoHiUhgPjuj5jetuUC2D0Uddv4GaM2lsWVH2Omt2+5AI9sq4TdzZsx9H0UmYR5zi+P5QLU7zTerhow2fnlsVSAwBNu+Fa4uPTrf0xg7EJSig2WClAvcH6XJN19wEIBnFUKal/wcekpNYvQT+Y7vzyWCbBkRyWog//oMHQwimzKfOeXxxIBCAWWvW78+A9IGPsnY4kA1c944a7hV32RvrhpGx8iLBHg0SbrnV8e6QK4axyo3uzl0lPRLK7+PCbbHPkC1L+2AMSg1cvfjiKryXN+eaQKQB0E9TsqDfMGvpL/+AOSBah93oeyBfymR6Q3jhuDcp1fHqkCiGZ+F7+QO/RNRpoAvhVOBDbwmx6pkQzCPfKdXx5pAogmPoMHoqbu+k6FFAHsboq67QbOjwGXvrbu8QckCVD3ih/2cr6pa7/dQHxIk2GCENO+C0wmPaHj3IfXuPR/fxEeYZOGFAGGDqlTF7IIy7fErGbaAji8NjPsKAozsW3aAhh68xJhJrYpyIWZcCfFsppueLpq7d5qACjZY3JGFFhkaQpyMTZczcRgCh6DHVubg2L9vsWGx9FKlYR4nTFKkQsw4iDHzPskLZsCfblAAZwwylnTNYpMXP76vNhk4jrWdAmX2ico1XHEKMcfycC5OwxYN02fPQxw7g6LAyd0cpg2R2JnwHDSKH/d0XEozaE5+SRk4nrhWAGgtyWinrUBwLNe5yUC7DQqVf1PCp7vVFzVGLQKCluFDdRWmkEEWU3HzYtJpA/EsOqtMJb8JT5boBO82hNPXrndk46F/s/mXaygCEY6W/5T3wQmTYSSdncrA+uzzio5MLC+pN3dmv/PBU4yDd3zNXyuYOAkALSExtSUUr4ZjHTKN89kGOlMKeWbJ3cemCp4muF9AE+Zbpy59OoE79138PS9dAT8j4GyrbgTPl8FgP+wVxpoAEZxK3weOjncElHPFqrwP52EzJ2tGieWAAAAAElFTkSuQmCC">
+<style>
+:root{color-scheme:dark;--bg:#0a0c0b;--panel:#141816;--line:#2a312d;--ink:#dbe4dd;--dim:#93a198;--green:#55ff00;--small:#7cc7ff;--big:#ffb547;--bad:#ff7a6b;
+--mono:Inconsolata,Consolas,"Cascadia Mono",Menlo,"DejaVu Sans Mono",monospace;--text:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 var(--text)}
+button,input,select{font:inherit;color:inherit}
+button{background:#1d2320;border:1px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer}
+button:hover{background:#26302a}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:#2c5a14;border-color:#3d7a1e;color:#f2ffe9}
+button.main:hover{background:#357018}
+:focus-visible{outline:2px solid var(--small);outline-offset:2px}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto 1fr;height:100vh}
+header{grid-column:1/3;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+header h1{font:600 17px/1 var(--mono);margin:0;letter-spacing:.02em}
+.group{display:flex;gap:4px;align-items:center}
+.group>span{color:var(--dim);margin-right:4px}
+.group button[aria-pressed=true]{background:var(--ink);color:#101412;border-color:var(--ink)}
+main{padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;overflow:auto}
+#stage{flex:1 1 auto;min-height:260px;position:relative;display:flex;align-items:center;justify-content:center}
+#console{width:100%;height:100%;max-height:100%;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#console text{font-family:var(--mono);fill:var(--green)}
+.box{cursor:pointer;outline:none}
+.box:focus-visible .ring{stroke:var(--small)}
+.ring{fill:none;stroke:transparent;stroke-width:4}
+.tag{fill:#8d7a4a!important;font-size:34px}
+#air{display:flex;align-items:center;gap:12px;font-family:var(--mono);white-space:nowrap}
+#air[hidden]{display:none}
+#tanks{flex:1;display:flex;gap:6px}
+.tank{flex:1;height:14px;border:1px solid #3a453e;border-radius:3px;overflow:hidden;background:#0d100e}
+.tank i{display:block;height:100%;width:100%;background:var(--small);transform-origin:left}
+#air.low .tank i{background:var(--bad)} #air.low #airtext{color:var(--bad);font-weight:700}
+#airtext{min-width:6ch;text-align:right}
+#console.wait{visibility:hidden}
+#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.switch{display:flex;align-items:center;gap:6px;padding:6px 4px;cursor:pointer}
+.switch input{width:17px;height:17px;accent-color:#5fae34}
+#bar .push{margin-left:auto;min-width:24ch;text-align:right;white-space:nowrap;color:var(--dim);font-family:var(--mono)}
+aside{border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+[role=tablist]{display:flex;border-bottom:1px solid var(--line)}
+[role=tab]{flex:1;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:10px 4px;color:var(--dim)}
+[role=tab][aria-selected=true]{color:var(--ink);border-color:var(--green)}
+.page{overflow:auto;padding:14px 16px 24px;flex:1}
+.page[hidden]{display:none}
+h2{font:600 15px/1.3 var(--text);margin:20px 0 6px}
+.page>h2:first-child{margin-top:0}
+p{margin:0 0 8px}
+.note{color:var(--dim);font-size:13.5px}
+#tip{border-left:3px solid var(--green);padding:2px 0 2px 12px;min-height:4.4em}
+#tip b{font-weight:650}
+table{border-collapse:collapse;width:100%}
+td,th{padding:4px 6px;text-align:left;font-weight:400;vertical-align:top}
+th{color:var(--dim)}
+.nums td,.nums th{font-family:var(--mono);font-size:14px;border-bottom:1px solid #1e2421;white-space:nowrap}
+.nums tr:first-child td{color:#fff}
+.guide td,.guide th{border-bottom:1px solid var(--line);font-size:14px}
+.small{color:var(--small)} .big{color:var(--big);font-weight:650}
+#notes td button{width:100%;padding:4px 6px;font-family:var(--mono)}
+#notes td.ok button{border-color:#4d8a2f} #notes td.no button{border-color:var(--bad)}
+.hints{margin:6px 0 0;padding-left:20px}
+.hints li{margin-bottom:6px}
+.formula{font-family:var(--mono);font-size:15px;color:#fff;overflow-wrap:anywhere}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0}
+.row select,.row input[type=number],.row input[type=text],#code{background:#0d100e;border:1px solid var(--line);border-radius:4px;padding:4px 8px}
+.row input[type=number]{width:74px}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#5fae34}
+#code{width:100%;font-family:var(--mono)}
+#result{position:absolute;right:0;top:50%;transform:translateY(-50%);width:36.5%;max-height:100%;overflow:auto;font-size:14px;background:#10160f;border:1px solid #3d7a1e;border-radius:6px;padding:14px 18px;box-shadow:0 12px 40px #000c}
+#result[hidden]{display:none}
+#result h2{margin:0 0 4px}
+summary{cursor:pointer}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+ol,ul{margin:0 0 8px;padding-left:22px}
+li{margin-bottom:4px}
+@media(max-width:1000px){#console.wait{display:none}#app{display:block;height:auto}main{overflow:visible}#stage{min-height:0;aspect-ratio:var(--shape,1846/1040)}aside{border-left:0;border-top:1px solid var(--line)}
+ #result{position:static;transform:none;width:auto;margin-top:8px}#stage.done{aspect-ratio:auto;flex-direction:column}}
+@media(max-width:700px){main{padding:8px}header{padding:8px}.group>span{display:none}#bar button,#levels button,#modes button{padding:8px 12px}#modes button{flex:1 1 auto}.box{touch-action:manipulation}}
+@media(prefers-reduced-motion:no-preference){.flash{animation:flash 1.6s ease-in-out infinite}}
+@keyframes flash{0%,100%{opacity:.25}50%{opacity:.9}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1>Isle Hack Lab</h1>
+  <div class="group" id="modes" role="group" aria-label="Exercise"><span>Practice</span>
+    <button data-mode="play" title="The whole puzzle, like in the game">Full hack</button>
+    <button data-mode="sort" title="Find out what each box does">Small or BIG</button>
+    <button data-mode="end" title="Only two boxes left: sweep them">Last two boxes</button>
+    <button data-mode="gas" title="The security door of the lab: hack it before the oxygen is gone">Gas door</button></div>
+  <div class="group" id="levels" role="group" aria-label="Level"><span>Level</span>
+    <button data-level="1">1</button><button data-level="2">2</button><button data-level="3">3</button><button data-level="4">4</button><button data-level="0">Custom</button></div>
+</header>
+<main>
+  <div id="air" hidden><span>Oxygen</span><div id="tanks"></div><span id="airtext" role="timer"></span></div>
+  <div id="stage"><svg id="console" viewBox="0 0 1846 1040" role="group" aria-label="Hacking console"></svg><div id="result" role="status" hidden></div></div>
+  <div id="bar">
+    <button class="main" id="new">New puzzle</button><button id="again">Start over</button><button id="hint">Hint</button><button id="demo">Play it for me</button>
+    <label class="switch" title="After 60, 80 and 100 seconds the game fills in a digit. Switch it off to solve everything yourself"><input type="checkbox" id="s-free"> Value bypasses</label>
+    <span class="push" id="clock"></span>
+  </div>
+</main>
+<aside>
+  <div role="tablist" aria-label="Help"><button role="tab" id="t-coach" aria-controls="p-coach">Coach</button><button role="tab" id="t-guide" aria-controls="p-guide">Guide</button>
+    <button role="tab" id="t-set" aria-controls="p-set">Settings</button><button role="tab" id="t-stats" aria-controls="p-stats">Progress</button></div>
+  <section class="page" id="p-coach" role="tabpanel" aria-labelledby="t-coach">
+    <h2>What to do now</h2><div id="tip" aria-live="polite"></div>
+    <div id="hintbox"></div>
+    <h2>Your notes: small or BIG?</h2>
+    <p class="note" id="notehelp">Click a field to change it. <span class="small">small</span> = moves the output by exactly 1 per click, always. <span class="big">BIG</span> = anything else.</p>
+    <table id="notes"></table><div class="btns"><button id="check">Check my notes</button><button id="clear">Clear</button></div><p class="note" id="checked" role="status"></p>
+    <div id="trybox"><h2>Your last clicks</h2><table class="nums" id="tries"></table></div>
+  </section>
+  <section class="page" id="p-guide" role="tabpanel" aria-labelledby="t-guide" hidden>
+    <h2>The goal</h2><p>Change the white boxes until every green box on the left of a line shows the same number as the box on its right. Left click +1, right click -1. From 0, one right click gives 9.</p>
+    <h2>The one rule</h2><p><b>When only 2 boxes are left, stop thinking and sweep.</b> Left-click box 1 nine times, so that it shows every digit once. Nothing? Click box 2 once, then box 1 nine times again. Repeat. At most 99 clicks, and it always works, because the free digits belong to a real solution.</p>
+    <h2>Way 1: no thinking</h2><p>Wait for free digits (value bypasses), then sweep the last two boxes. With value bypasses switched off, use Way 2.</p>
+    <table class="guide"><tr><th>Level</th><th>Boxes</th><th>Wait for</th><th>Time</th></tr><tr><td>1</td><td>2</td><td>nothing</td><td>0:00</td></tr><tr><td>2</td><td>3</td><td>1 free digit</td><td>1:00</td></tr><tr><td>3</td><td>4</td><td>2 free digits</td><td>2:20</td></tr><tr><td>4</td><td>5</td><td>3 free digits</td><td>4:00</td></tr></table>
+    <p class="note">In the game, keep the hack open while you wait: closing it seems to start the timer again.</p>
+    <h2>Way 2: a little thinking, faster</h2>
+    <ol><li>Set every box to 0.</li><li>Click one box to 1, look at the outputs, click it back to 0. Moved by exactly 1: <span class="small">small</span>. Anything else, also nothing: <span class="big">BIG</span>. Do this for every box. To be sure about a small one, set the other boxes to 2 and test it again: still exactly 1? Then it really is small.</li>
+      <li>Take one output. Change only its BIG boxes, none of them at 0, until the number is about 9 or less away from the target.</li><li>Use its small boxes to hit the target. The line turns green.</li>
+      <li>Now the other output. Every box changes both outputs, so <b>trade</b>: click one box, then a second one that brings the first line back to green. Boxes that move the green output by the same amount are a team: any two of them can trade, one up, one down.</li>
+      <li>Try different pairs. Each pair moves the other output by a different amount: big jumps to get close, small steps to hit it.</li>
+      <li>Close, but it never hits? Set a BIG box to 0 (trade its clicks away). Whatever it is multiplied with then stops moving that output, and you have a box that moves only one of the two. Works in about 1 of 4 puzzles.</li></ol>
+    <p class="note">A box can be small for one output and BIG for the other. Choose its digit for the output where it is BIG.</p>
+    <h2>The security door of the lab (gas)</h2>
+    <p>The gas starts with the hack. The bypasses come at 1:00 and 2:20, a full tank lasts about 1:40. So <b>two full tanks are the safe choice</b>: after the second bypass you can still sweep the last two boxes in time.</p>
+    <ol><li>Until 1:00: hack normally.</li><li>First bypass: finish it with the free digit.</li><li>Not solved at 2:20? Stop thinking and sweep.</li><li>In the game, leave before the oxygen is gone. The door keeps its solution: write down what you know and come back.</li></ol>
+    <p class="note">Practice it with "Gas door" at the top. There your slowest time counts, not your best one.</p>
+    <h2>What you see, what to do</h2>
+    <table class="guide"><tr><th>You see</th><th>Do this</th></tr>
+      <tr><td>Every click adds the same amount</td><td>Count the clicks to the target</td></tr><tr><td>The jumps get bigger with every click</td><td>The box is squared: small changes only</td></tr>
+      <tr><td>A box does nothing</td><td>Another BIG box is at 0: raise that one first</td></tr><tr><td>Huge output, small target</td><td>Try a 0 in a BIG box (often right, not always)</td></tr>
+      <tr><td>The number is close, but no small box can fix it</td><td>Wrong combination: change a BIG box</td></tr></table>
+    <h2>How the hidden formulas are built</h2><p>Each output has its own formula. It uses every box once, with plus, minus, times, squares and small numbers, one step around the other. For example: <span class="formula">C &times; (B &minus; A &times; D) &minus; 8</span>. Boxes added or subtracted at the very outside are small, all others are BIG.</p>
+    <h2>Keys</h2><table class="guide"><tr><td>A, B, C ...</td><td>that box +1</td></tr><tr><td>Shift + A, B, C ...</td><td>that box -1</td></tr><tr><td>N</td><td>new puzzle</td></tr><tr><td>R</td><td>start over</td></tr><tr><td>H</td><td>hint</td></tr></table><p class="note">On a touch screen: tap +1, hold -1. On a Mac: Ctrl + click is also -1.</p>
+  </section>
+  <section class="page" id="p-set" role="tabpanel" aria-labelledby="t-set" hidden>
+    <h2>Difficulty (for Custom)</h2><p class="note">Changing one of these switches to Custom and makes a new puzzle.</p>
+    <label class="row">White boxes <input type="number" id="s-n" min="2" max="6"></label>
+    <label class="row">Outputs <input type="number" id="s-m" min="1" max="3"></label>
+    <label class="row">Extra numbers in a formula <select id="s-k"><option value="9">like in the game</option><option value="0">none</option><option value="1">1</option><option value="2">2</option><option value="4">4</option></select></label>
+    <label class="row">Largest extra number <input type="number" id="s-c" min="1" max="20"></label>
+    <label class="row">Squares <select id="s-q"><option value="9">like in the game</option><option value="0">none</option><option value="1">always one</option><option value="2">always two</option></select></label>
+    <label class="row">Solutions <select id="s-w"><option value="0">any number</option><option value="1">exactly one (hard)</option><option value="2">at least ten (easy)</option></select></label>
+    <h2>Value bypasses</h2><p class="note">The game fills in a digit after 60, 80 and 100 seconds. The switch below the console turns that off, then you solve everything yourself.</p>
+    <label class="row">Bypass timer <select id="s-speed"><option value="1">like in the game</option><option value="3">3 times faster</option><option value="10">10 times faster</option></select></label>
+    <h2>Gas door</h2><p class="note">A guide from January 2025 says that a full tank lasts a little over 100 seconds. If it is different in your game, change it here.</p>
+    <label class="row">Full oxygen tanks <select id="s-tanks"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
+    <label class="row">Seconds per tank <input type="number" id="s-air" min="10" max="600"></label>
+    <h2>Console</h2>
+    <label class="row">Start with all boxes at 0 <input type="checkbox" id="s-zero"></label>
+    <label class="row">Letters beside the boxes <input type="checkbox" id="s-tags"></label>
+    <label class="row">Wire over the last box, like in the game <input type="checkbox" id="s-wire"></label>
+    <label class="row">Red flashing, like with god mode <input type="checkbox" id="s-red"></label>
+    <h2>Help</h2>
+    <label class="row">Live tips <input type="checkbox" id="s-tips"></label>
+    <label class="row">List of the last clicks <input type="checkbox" id="s-list"></label>
+    <h2>Puzzle code</h2><p class="note">The same code always gives the same puzzle. Send it to a friend, or paste one here.</p>
+    <input type="text" id="code" aria-label="Puzzle code" spellcheck="false" autocomplete="off"><div class="btns"><button id="load">Load this code</button><button id="copy">Copy</button></div><p class="note" id="codemsg" role="status"></p>
+  </section>
+  <section class="page" id="p-stats" role="tabpanel" aria-labelledby="t-stats" hidden><div id="stats"></div><div class="btns"><button id="wipe">Delete my progress</button></div><p class="note">Saved only in this browser.</p></section>
+</aside>
+</div>
+<script>
+"use strict";
+// ---------------------------------------------------------------- digit shapes, 1 = height of a digit, 0 0 = middle of the character
+const DIGITS=["M-0.039 -0.513L-0.058 -0.506L-0.086 -0.483L-0.121 -0.474L-0.134 -0.466L-0.200 -0.394L-0.237 -0.343L-0.248 -0.317L-0.265 -0.289L-0.276 -0.244L-0.297 -0.198L-0.302 -0.179L-0.302 -0.037L-0.310 -0.006L-0.310 0.009L-0.302 0.050L-0.304 0.190L-0.300 0.207L-0.269 0.244L-0.267 0.282L-0.254 0.312L-0.207 0.390L-0.151 0.450L-0.112 0.478L-0.086 0.491L-0.054 0.494L-0.015 0.506L0.045 0.506L0.099 0.489L0.149 0.459L0.228 0.379L0.297 0.241L0.300 0.179L0.310 0.149L0.315 0.121L0.312 -0.123L0.300 -0.177L0.300 -0.205L0.280 -0.246L0.272 -0.284L0.228 -0.371L0.213 -0.390L0.142 -0.461L0.101 -0.489L0.080 -0.500L0.037 -0.513ZM0.188 -0.142L0.198 -0.134L0.205 -0.121L0.209 -0.101L0.228 -0.065L0.233 -0.041L0.233 0.065L0.209 0.119L0.198 0.181L0.198 0.237L0.170 0.269L0.162 0.310L0.091 0.384L0.069 0.394L0.002 0.407L-0.037 0.399L-0.060 0.386L-0.127 0.319L-0.144 0.284L-0.144 0.263L-0.140 0.250L-0.125 0.226L-0.075 0.175L-0.062 0.147L-0.030 0.101L0.060 0.002L0.078 -0.030L0.140 -0.110L0.170 -0.138ZM0.052 -0.407L0.129 -0.338L0.153 -0.302L0.153 -0.278L0.116 -0.216L0.080 -0.179L0.052 -0.140L0.013 -0.101L-0.011 -0.054L-0.067 0.004L-0.093 0.041L-0.110 0.080L-0.151 0.123L-0.177 0.142L-0.190 0.144L-0.203 0.131L-0.203 0.071L-0.213 0.034L-0.213 -0.073L-0.203 -0.114L-0.203 -0.168L-0.196 -0.203L-0.177 -0.237L-0.159 -0.278L-0.144 -0.302L-0.131 -0.336L-0.112 -0.358L-0.093 -0.371L-0.067 -0.397L-0.052 -0.407L-0.037 -0.412L0.039 -0.412Z", "M0.013 -0.511L-0.013 -0.504L-0.050 -0.481L-0.095 -0.463L-0.127 -0.442L-0.168 -0.425L-0.190 -0.407L-0.224 -0.392L-0.239 -0.373L-0.239 -0.347L-0.235 -0.334L-0.218 -0.321L-0.190 -0.325L-0.149 -0.341L-0.114 -0.345L-0.069 -0.362L-0.054 -0.362L-0.045 -0.358L-0.037 -0.347L-0.034 0.463L-0.028 0.483L-0.013 0.494L0.050 0.494L0.065 0.487L0.073 0.478L0.082 0.448L0.082 -0.476L0.078 -0.489L0.065 -0.504L0.050 -0.511Z", "M-0.078 -0.502L-0.168 -0.459L-0.241 -0.390L-0.254 -0.366L-0.252 -0.345L-0.241 -0.330L-0.220 -0.315L-0.196 -0.312L-0.179 -0.321L-0.140 -0.360L-0.116 -0.377L-0.058 -0.405L-0.043 -0.409L0.047 -0.407L0.119 -0.371L0.153 -0.336L0.166 -0.310L0.175 -0.267L0.196 -0.231L0.196 -0.203L0.172 -0.159L0.168 -0.142L0.157 -0.121L0.142 -0.099L0.127 -0.060L0.024 0.047L-0.047 0.097L-0.088 0.138L-0.108 0.179L-0.168 0.239L-0.196 0.274L-0.216 0.312L-0.263 0.381L-0.269 0.409L-0.269 0.453L-0.265 0.474L-0.250 0.489L-0.233 0.494L0.265 0.494L0.280 0.489L0.293 0.478L0.297 0.470L0.302 0.427L0.295 0.407L0.287 0.399L0.276 0.394L-0.114 0.392L-0.125 0.388L-0.134 0.377L-0.131 0.356L-0.095 0.302L-0.032 0.233L0.131 0.071L0.226 -0.030L0.244 -0.071L0.269 -0.110L0.276 -0.138L0.300 -0.205L0.300 -0.250L0.293 -0.278L0.272 -0.341L0.259 -0.366L0.226 -0.412L0.162 -0.466L0.112 -0.494L0.062 -0.509L-0.030 -0.511Z", "M-0.065 -0.511L-0.084 -0.509L-0.112 -0.500L-0.170 -0.470L-0.185 -0.466L-0.198 -0.457L-0.226 -0.427L-0.233 -0.412L-0.233 -0.399L-0.222 -0.377L-0.203 -0.358L-0.194 -0.353L-0.183 -0.353L-0.168 -0.360L-0.138 -0.384L-0.082 -0.407L0.041 -0.407L0.056 -0.401L0.112 -0.356L0.157 -0.297L0.168 -0.265L0.166 -0.241L0.140 -0.200L0.129 -0.166L0.106 -0.136L0.084 -0.119L0.047 -0.112L0.011 -0.091L-0.015 -0.082L-0.069 -0.080L-0.088 -0.073L-0.095 -0.067L-0.101 -0.050L-0.101 -0.015L-0.095 0.000L-0.082 0.009L-0.056 0.011L-0.013 0.022L0.045 0.022L0.058 0.028L0.080 0.047L0.110 0.056L0.127 0.067L0.155 0.106L0.166 0.136L0.166 0.269L0.159 0.284L0.142 0.304L0.127 0.345L0.112 0.358L0.091 0.366L0.067 0.384L0.041 0.394L-0.037 0.405L-0.084 0.394L-0.112 0.392L-0.134 0.381L-0.183 0.332L-0.194 0.328L-0.218 0.328L-0.231 0.334L-0.263 0.371L-0.269 0.384L-0.269 0.401L-0.263 0.416L-0.228 0.453L-0.159 0.489L-0.119 0.496L-0.069 0.509L0.011 0.509L0.050 0.496L0.086 0.494L0.101 0.489L0.159 0.455L0.209 0.407L0.231 0.381L0.248 0.353L0.272 0.300L0.280 0.263L0.282 0.194L0.276 0.159L0.267 0.138L0.263 0.101L0.220 0.034L0.177 -0.009L0.164 -0.017L0.144 -0.041L0.144 -0.050L0.151 -0.065L0.164 -0.078L0.188 -0.091L0.203 -0.106L0.228 -0.147L0.263 -0.228L0.267 -0.248L0.267 -0.272L0.254 -0.317L0.207 -0.409L0.188 -0.431L0.153 -0.457L0.082 -0.498L0.047 -0.509Z", "M0.129 -0.506L0.108 -0.500L0.082 -0.476L0.062 -0.444L0.039 -0.416L0.026 -0.390L0.011 -0.373L-0.009 -0.338L-0.034 -0.306L-0.045 -0.284L-0.060 -0.267L-0.075 -0.237L-0.095 -0.216L-0.108 -0.192L-0.129 -0.164L-0.142 -0.136L-0.162 -0.114L-0.196 -0.065L-0.218 -0.024L-0.265 0.039L-0.278 0.067L-0.308 0.112L-0.315 0.138L-0.315 0.172L-0.306 0.196L-0.297 0.205L-0.282 0.211L0.045 0.211L0.062 0.218L0.075 0.231L0.082 0.248L0.080 0.448L0.084 0.466L0.093 0.481L0.103 0.489L0.125 0.496L0.157 0.496L0.185 0.489L0.194 0.481L0.200 0.461L0.200 0.241L0.207 0.226L0.228 0.211L0.293 0.211L0.308 0.205L0.321 0.194L0.330 0.179L0.334 0.149L0.325 0.129L0.302 0.114L0.282 0.110L0.231 0.112L0.216 0.106L0.203 0.086L0.200 -0.478L0.196 -0.489L0.179 -0.502ZM0.086 -0.295L0.093 -0.289L0.099 -0.272L0.099 0.073L0.093 0.091L0.078 0.106L0.050 0.112L-0.162 0.112L-0.179 0.108L-0.188 0.099L-0.190 0.088L-0.168 0.041L-0.112 -0.034L-0.095 -0.069L-0.043 -0.138L-0.030 -0.166L-0.011 -0.190L0.006 -0.220L0.028 -0.246L0.041 -0.274L0.056 -0.289L0.073 -0.297Z", "M-0.207 -0.509L-0.222 -0.502L-0.231 -0.494L-0.237 -0.472L-0.235 -0.177L-0.252 -0.108L-0.269 -0.067L-0.269 -0.039L-0.259 -0.013L-0.235 0.011L-0.220 0.017L-0.198 0.019L-0.177 0.011L-0.121 -0.039L-0.108 -0.045L-0.050 -0.058L-0.006 -0.075L0.019 -0.073L0.045 -0.058L0.086 -0.043L0.142 0.004L0.168 0.041L0.196 0.073L0.200 0.097L0.200 0.263L0.194 0.278L0.114 0.366L0.093 0.386L0.065 0.397L0.024 0.405L-0.026 0.405L-0.054 0.401L-0.091 0.390L-0.151 0.356L-0.166 0.341L-0.181 0.308L-0.198 0.297L-0.224 0.300L-0.265 0.338L-0.272 0.356L-0.269 0.379L-0.259 0.403L-0.244 0.418L-0.211 0.435L-0.183 0.459L-0.116 0.491L-0.052 0.496L-0.017 0.506L0.039 0.506L0.091 0.494L0.116 0.491L0.138 0.483L0.183 0.457L0.233 0.409L0.265 0.360L0.295 0.304L0.302 0.256L0.312 0.211L0.312 0.131L0.300 0.071L0.297 0.039L0.261 -0.028L0.231 -0.065L0.185 -0.110L0.125 -0.142L0.091 -0.147L0.047 -0.159L-0.009 -0.159L-0.050 -0.149L-0.080 -0.147L-0.110 -0.136L-0.129 -0.138L-0.140 -0.149L-0.147 -0.170L-0.147 -0.209L-0.136 -0.265L-0.136 -0.375L-0.127 -0.397L-0.116 -0.405L-0.103 -0.409L0.252 -0.409L0.265 -0.416L0.276 -0.433L0.280 -0.453L0.278 -0.485L0.265 -0.504L0.250 -0.511Z", "M0.151 -0.509L0.093 -0.513L-0.022 -0.509L-0.052 -0.500L-0.091 -0.474L-0.114 -0.466L-0.131 -0.455L-0.164 -0.420L-0.179 -0.388L-0.228 -0.321L-0.235 -0.306L-0.237 -0.276L-0.241 -0.263L-0.261 -0.233L-0.267 -0.216L-0.269 -0.121L-0.280 -0.078L-0.284 -0.037L-0.302 0.011L-0.302 0.062L-0.284 0.106L-0.280 0.136L-0.269 0.170L-0.267 0.265L-0.259 0.282L-0.239 0.306L-0.231 0.345L-0.207 0.373L-0.185 0.416L-0.144 0.455L-0.082 0.491L-0.056 0.494L0.002 0.506L0.047 0.506L0.084 0.496L0.110 0.494L0.131 0.487L0.170 0.461L0.237 0.394L0.267 0.343L0.300 0.269L0.297 0.071L0.276 0.026L0.272 0.009L0.241 -0.047L0.220 -0.075L0.194 -0.093L0.177 -0.110L0.116 -0.144L0.091 -0.147L0.039 -0.159L0.017 -0.159L-0.017 -0.149L-0.050 -0.144L-0.110 -0.114L-0.134 -0.093L-0.153 -0.082L-0.168 -0.086L-0.175 -0.097L-0.175 -0.119L-0.168 -0.142L-0.166 -0.194L-0.144 -0.246L-0.129 -0.297L-0.093 -0.345L-0.039 -0.394L-0.009 -0.409L0.097 -0.412L0.142 -0.405L0.155 -0.399L0.179 -0.375L0.196 -0.364L0.216 -0.362L0.231 -0.369L0.237 -0.375L0.256 -0.409L0.256 -0.429L0.244 -0.453L0.211 -0.481L0.183 -0.498ZM0.004 -0.058L0.047 -0.058L0.065 -0.054L0.086 -0.043L0.114 -0.019L0.164 0.034L0.192 0.086L0.200 0.121L0.200 0.263L0.194 0.278L0.170 0.302L0.138 0.351L0.112 0.375L0.080 0.394L0.034 0.405L0.004 0.403L-0.047 0.392L-0.086 0.362L-0.131 0.310L-0.142 0.269L-0.164 0.233L-0.168 0.216L-0.168 0.078L-0.159 0.056L-0.136 0.024L-0.110 -0.002L-0.073 -0.026L-0.056 -0.041L-0.032 -0.052Z", "M0.278 -0.502L0.254 -0.506L-0.224 -0.506L-0.248 -0.502L-0.256 -0.498L-0.267 -0.485L-0.267 -0.433L-0.261 -0.418L-0.244 -0.407L0.108 -0.405L0.125 -0.399L0.134 -0.390L0.138 -0.379L0.129 -0.317L0.103 -0.278L0.093 -0.235L0.071 -0.200L0.062 -0.159L0.037 -0.119L0.030 -0.067L0.002 -0.028L-0.006 0.024L-0.030 0.056L-0.039 0.108L-0.065 0.144L-0.071 0.196L-0.080 0.213L-0.097 0.233L-0.101 0.246L-0.106 0.289L-0.134 0.338L-0.136 0.373L-0.140 0.388L-0.166 0.431L-0.168 0.470L-0.164 0.481L-0.151 0.491L-0.127 0.496L-0.084 0.494L-0.062 0.483L-0.039 0.455L-0.032 0.403L-0.004 0.347L0.002 0.293L0.024 0.252L0.037 0.192L0.062 0.151L0.071 0.095L0.095 0.054L0.108 0.004L0.127 -0.026L0.131 -0.039L0.136 -0.071L0.164 -0.121L0.175 -0.168L0.198 -0.207L0.205 -0.244L0.228 -0.284L0.239 -0.325L0.267 -0.381L0.278 -0.420L0.300 -0.463L0.300 -0.478L0.295 -0.489Z", "M-0.052 -0.511L-0.086 -0.502L-0.121 -0.478L-0.157 -0.463L-0.209 -0.409L-0.233 -0.362L-0.248 -0.293L-0.248 -0.263L-0.237 -0.224L-0.235 -0.181L-0.224 -0.159L-0.190 -0.114L-0.142 -0.067L-0.134 -0.052L-0.131 -0.037L-0.136 -0.026L-0.261 0.099L-0.267 0.114L-0.269 0.134L-0.276 0.147L-0.297 0.170L-0.302 0.181L-0.302 0.300L-0.293 0.317L-0.274 0.338L-0.267 0.358L-0.267 0.369L-0.259 0.386L-0.181 0.459L-0.116 0.491L-0.058 0.496L-0.019 0.506L0.047 0.506L0.084 0.496L0.119 0.491L0.188 0.455L0.261 0.381L0.297 0.310L0.300 0.170L0.291 0.142L0.250 0.065L0.185 0.000L0.153 -0.019L0.142 -0.032L0.140 -0.041L0.142 -0.054L0.151 -0.067L0.188 -0.091L0.203 -0.106L0.239 -0.175L0.263 -0.207L0.267 -0.222L0.267 -0.336L0.263 -0.353L0.233 -0.414L0.192 -0.459L0.149 -0.478L0.127 -0.496L0.110 -0.504L0.082 -0.511ZM-0.017 0.013L0.039 0.024L0.086 0.056L0.138 0.106L0.166 0.138L0.196 0.183L0.200 0.211L0.198 0.274L0.175 0.306L0.162 0.343L0.149 0.356L0.125 0.366L0.093 0.388L0.067 0.397L0.022 0.405L-0.013 0.405L-0.080 0.392L-0.093 0.386L-0.125 0.358L-0.164 0.315L-0.179 0.274L-0.179 0.198L-0.172 0.155L-0.166 0.138L-0.142 0.110L-0.125 0.082L-0.108 0.065L-0.086 0.052L-0.052 0.024L-0.032 0.015ZM-0.006 -0.429L0.017 -0.427L0.054 -0.412L0.080 -0.407L0.106 -0.392L0.127 -0.371L0.155 -0.334L0.166 -0.308L0.164 -0.231L0.129 -0.166L0.091 -0.121L0.060 -0.099L0.032 -0.088L0.019 -0.088L0.002 -0.095L-0.022 -0.114L-0.058 -0.131L-0.091 -0.155L-0.103 -0.170L-0.136 -0.231L-0.144 -0.261L-0.144 -0.295L-0.136 -0.338L-0.129 -0.351L-0.086 -0.394L-0.058 -0.405L-0.026 -0.425Z", "M0.067 -0.513L-0.069 -0.513L-0.103 -0.504L-0.140 -0.487L-0.162 -0.470L-0.220 -0.409L-0.235 -0.384L-0.246 -0.353L-0.263 -0.328L-0.272 -0.302L-0.282 -0.231L-0.284 -0.170L-0.269 -0.121L-0.269 -0.075L-0.261 -0.056L-0.241 -0.028L-0.235 0.000L-0.226 0.013L-0.162 0.080L-0.144 0.086L-0.123 0.088L-0.106 0.097L-0.080 0.116L-0.050 0.123L0.013 0.123L0.041 0.119L0.078 0.108L0.121 0.084L0.147 0.058L0.162 0.052L0.172 0.052L0.188 0.058L0.194 0.065L0.200 0.080L0.198 0.106L0.179 0.140L0.170 0.168L0.164 0.246L0.147 0.272L0.125 0.319L0.054 0.386L0.037 0.392L0.009 0.394L-0.019 0.405L-0.078 0.405L-0.138 0.388L-0.188 0.353L-0.209 0.356L-0.222 0.362L-0.239 0.377L-0.259 0.405L-0.259 0.416L-0.254 0.425L-0.213 0.461L-0.164 0.491L-0.123 0.494L-0.078 0.506L-0.019 0.506L0.009 0.496L0.052 0.491L0.121 0.455L0.181 0.399L0.228 0.345L0.239 0.310L0.263 0.276L0.267 0.241L0.278 0.209L0.280 0.175L0.300 0.134L0.300 -0.164L0.278 -0.218L0.267 -0.272L0.265 -0.310L0.239 -0.349L0.235 -0.373L0.228 -0.386L0.196 -0.431L0.175 -0.453L0.149 -0.470L0.121 -0.496L0.082 -0.511ZM-0.060 -0.409L0.041 -0.412L0.058 -0.405L0.093 -0.381L0.110 -0.364L0.155 -0.304L0.166 -0.278L0.166 -0.254L0.170 -0.237L0.192 -0.207L0.198 -0.190L0.198 -0.134L0.166 -0.065L0.125 -0.022L0.084 -0.004L0.062 0.013L0.047 0.019L-0.037 0.022L-0.062 0.017L-0.082 0.009L-0.129 -0.034L-0.168 -0.103L-0.172 -0.140L-0.181 -0.172L-0.181 -0.216L-0.162 -0.306L-0.136 -0.356L-0.123 -0.373L-0.097 -0.394Z"];
+
+// ---------------------------------------------------------------- puzzles
+const L="ABCDEF";
+function dice(seed){let h=2166136261;for(const c of seed){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
+  return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+function chance(r,p){let v=r(),i=0;while(i<p.length-1&&(v-=p[i])>=0)i++;return i}
+function shuffle(r,a){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// a formula is a chain of steps around one another, like the ones found in 25 real hacks: every input once, + - times, squares, small numbers
+const node={in:i=>({t:"in",i}),num:c=>({t:"sum",p:[],c})};
+function plus(a,b,sa=1,sb=1){const r={t:"sum",p:[],c:0};for(const[e,s]of[[a,sa],[b,sb]]){if(e.t==="sum"){r.c+=s*e.c;for(const q of e.p)r.p.push({s:s*q.s,n:q.n})}else r.p.push({s,n:e})}return r}
+function times(a,b){const r={t:"mul",k:1,f:[]};for(const e of[a,b]){if(e.t==="mul"){r.k*=e.k;r.f.push(...e.f)}else if(e.t==="sum"&&!e.p.length)r.k*=e.c;else r.f.push(e)}return r}
+function makeFormula(r,o){
+  const k=o.k===9?chance(r,[.17,.28,.33,.14,.08]):o.k, q=o.q===9?chance(r,[.58,.28,.11,.03]):o.q;
+  const items=shuffle(r,[...Array(o.n).keys()].map(node.in).concat(Array.from({length:k},()=>node.num(1+Math.floor(r()*o.c)))));
+  const first=items.findIndex(e=>e.t==="in");[items[0],items[first]]=[items[first],items[0]];
+  const at=new Set();while(at.size<Math.min(q,items.length-1))at.add(1+Math.floor(r()*(items.length-1)));
+  let e=items[0];
+  for(let j=1;j<items.length;j++){const b=items[j],op=chance(r,[.26,.24,.12,.38]);
+    e=op===0?plus(e,b):op===1?plus(e,b,1,-1):op===2?plus(b,e,1,-1):times(e,b);if(at.has(j))e={t:"sq",n:e}}
+  return e}
+function text(e,inner=false){
+  if(e.t==="in")return L[e.i];
+  if(e.t==="sq")return(e.n.t==="in"?L[e.n.i]:"("+text(e.n)+")")+"²";
+  if(e.t==="mul"){const f=e.f.map(x=>text(x,true)).sort((a,b)=>a.length-b.length||(a<b?-1:1));if(e.k!==1||!f.length)f.unshift(String(e.k));return f.join(" × ")}
+  const p=[...e.p].sort((a,b)=>b.s-a.s||text(b.n).length-text(a.n).length||(text(a.n)<text(b.n)?-1:1));let s="";
+  if(e.c>0&&p.length&&p[0].s<0)return(inner?"(":"")+e.c+p.map(q=>" − "+text(q.n)).join("")+(inner?")":"");p.forEach((q,i)=>{s+=(i?(q.s>0?" + ":" − "):(q.s>0?"":"−"))+text(q.n)});
+  if(e.c||!p.length)s+=p.length?(e.c>0?" + ":" − ")+Math.abs(e.c):e.c;
+  return inner&&(p.length+(e.c?1:0)>1||p[0]&&p[0].s<0)?"("+s+")":s}
+function value(e,x){switch(e.t){case"in":return x[e.i];case"sq":{const v=value(e.n,x);return v*v}
+  case"mul":{let v=e.k;for(const f of e.f)v*=value(f,x);return v}default:{let v=e.c;for(const q of e.p)v+=q.s*value(q.n,x);return v}}}
+function table(e,n){const N=10**n,one=e=>{const a=new Float64Array(N);
+  if(e.t==="in"){const d=10**(n-1-e.i);for(let j=0;j<N;j++)a[j]=Math.floor(j/d)%10}
+  else if(e.t==="sq"){const b=one(e.n);for(let j=0;j<N;j++)a[j]=b[j]*b[j]}
+  else if(e.t==="mul"){a.fill(e.k);for(const f of e.f){const b=one(f);for(let j=0;j<N;j++)a[j]*=b[j]}}
+  else{a.fill(e.c);for(const q of e.p){const b=one(q.n),s=q.s;for(let j=0;j<N;j++)a[j]+=s*b[j]}}
+  return a};return one(e)}
+const index=(x)=>x.reduce((s,d)=>s*10+d,0), digits=(j,n)=>String(j).padStart(n,"0").split("").map(Number);
+function isSmall(t,n,i){const d=10**(n-1-i);let s=0;for(let j=0;j<t.length;j++){if(Math.floor(j/d)%10===9)continue;const v=t[j+d]-t[j];if(v!==1&&v!==-1||s&&v!==s)return false;s=v}return true}
+const LEVEL={1:{n:2,m:1},2:{n:3,m:1},3:{n:4,m:2},4:{n:5,m:2}};
+function makePuzzle(o,seed){
+  const r=dice(JSON.stringify([o.n,o.m,o.k,o.c,o.q,o.w])+seed);let best=null;
+  // a fixed number of tries, not a time: the same code must give the same puzzle on every computer
+  for(let go=0;go<(o.n===6?10:o.n===5?60:400)||!best;go++){
+    const f=Array.from({length:o.m},()=>makeFormula(r,o));if(new Set(f.map(e=>text(e))).size<o.m)continue;
+    let far=false;for(let j=0;j<2**o.n&&!far;j++){const c=Array.from({length:o.n},(_,i)=>j>>i&1?9:0);far=f.some(e=>Math.abs(value(e,c))>1e12)}if(far)continue;   // too large: seen at the corners, much faster
+    const t=f.map(e=>table(e,o.n));
+    const sol=Array.from({length:o.n},()=>Math.floor(r()*10)), start=o.zero?Array(o.n).fill(0):sol.map(()=>Math.floor(r()*10)), g=index(sol), target=t.map(a=>a[g]);
+    let big=0;for(const a of t)for(let j=0;j<a.length;j++)if(Math.abs(a[j])>big)big=Math.abs(a[j]);
+    if(big>1e12||t.some(a=>a.every(v=>v===a[0])))continue;
+    const all=[];for(let j=0;j<t[0].length;j++)if(t.every((a,k)=>a[j]===target[k]))all.push(j);
+    if(all.includes(index(start)))continue;
+    const p={o,seed,f,t,sol,start,target,all,small:t.map(a=>sol.map((_,i)=>isSmall(a,o.n,i)))};
+    const left=Math.max(1,Math.min(o.n-1,3,Math.max(o.n-3,Math.round(r()*o.n)))), ys=shuffle(r,[0,1,2]).slice(0,left).sort(), xs=shuffle(r,[0,1,2]).slice(0,o.n-left).sort();
+    p.at=ys.map(s=>[88,375+150*s]).concat(xs.map(s=>[270+151*s,859]));p.last=xs[xs.length-1]===2;
+    p.out=(o.m===3?[0,1,2]:o.m===2?[0,2]:[Math.floor(r()*3)]).map(s=>375+150*s);p.order=shuffle(r,sol.map((_,i)=>i));
+    best=best||p;
+    if(o.w===0||o.w===1&&all.length===1||o.w===2&&all.length>=10)return p}
+  return best}
+const newSeed=()=>Array.from({length:6},()=>"23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*32)]).join("");
+const codeOf=(o,s)=>`${o.n}${o.m}${o.k}${o.c.toString(36)}${o.q}${o.w}${o.zero?1:0}-${s}`.toUpperCase();
+function fromCode(c){const m=/^([2-6])([1-3])([01249])([1-9A-K])([0129])([012])([01])-([2-9A-Z]{4,10})$/.exec(c.trim().toUpperCase());
+  return m&&{o:{n:+m[1],m:+m[2],k:+m[3],c:parseInt(m[4],36),q:+m[5],w:+m[6],zero:m[7]==="1"},seed:m[8]}}
+const steps=(a,b)=>{const d=(b-a+10)%10;return d<=5?d:d-10};
+function nearest(p,x,locked){let best=null;for(const j of p.all){const s=digits(j,x.length);if([...locked].some(i=>s[i]!==x[i]))continue;const c=s.reduce((v,d,i)=>v+Math.abs(steps(x[i],d)),0);if(!best||c<best.c)best={c,s}}return best}
+
+// ---------------------------------------------------------------- state
+const $=id=>document.getElementById(id), store={get(){try{return JSON.parse(localStorage.getItem("isle-hack-lab"))||{}}catch{return{}}},set(v){try{localStorage.setItem("isle-hack-lab",JSON.stringify(v))}catch{}}};
+const saved=store.get(), S=Object.assign({mode:"play",level:3,n:4,m:2,k:9,c:9,q:9,w:0,zero:false,free:true,speed:1,tags:true,wire:true,red:false,tips:true,list:true,tanks:2,air:100,done:[]},saved);
+let P,x,locked,hist,t0,clicks,hints,over,wait,freeN,nextFree,marks,demo=0,helped,ready=true,dead=false,air=0;
+const full=()=>S.mode==="play"||S.mode==="gas", oxygen=()=>S.tanks*S.air, min=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const save=()=>store.set(S);
+function options(){
+  if(S.mode==="end")return{n:S.level===0?Math.max(3,S.n):[0,3,3,4,5][S.level],m:S.level===0?S.m:[0,1,1,2,2][S.level],k:S.level?9:S.k,c:S.level?9:S.c,q:S.level?9:S.q,w:S.level?0:S.w,zero:S.zero};
+  if(S.mode==="sort")return{n:S.level?LEVEL[S.level].n:S.n,m:S.level?LEVEL[S.level].m:S.m,k:S.level?9:S.k,c:S.level?9:S.c,q:S.level?9:S.q,w:0,zero:true};
+  return S.level?{...LEVEL[S.level],k:9,c:9,q:9,w:0,zero:S.zero}:{n:S.n,m:S.m,k:S.k,c:S.c,q:S.q,w:S.w,zero:S.zero}}
+const outs=v=>P.f.map(e=>value(e,v)), solved=()=>outs(x).every((v,k)=>v===P.target[k]);
+function begin(o,seed){P=makePuzzle(o,seed);reset()}
+function reset(){
+  clearInterval(demo);demo=0;x=[...P.start];locked=new Set();hist=[{x:[...x],o:outs(x)}];clicks=0;hints=[];helped=false;over=false;dead=false;ready=S.mode!=="gas";air=oxygen();freeN=0;t0=performance.now();
+  wait=S.free&&full()&&P.o.n>2?[60,80,100]:[];nextFree=wait.length?wait[0]:null;marks=P.f.map(()=>Array(P.o.n).fill(""));
+  if(S.mode==="end"){for(const i of P.order.slice(0,P.o.n-2)){x[i]=P.sol[i];locked.add(i)}if(solved()){const i=P.order[P.o.n-1];x[i]=(x[i]+1)%10;if(solved())x[i]=(x[i]+1)%10}hist=[{x:[...x],o:outs(x)}]}
+  P.start2=[...x];$("result").hidden=true;$("stage").classList.remove("done");$("checked").textContent="";$("code").value=codeOf(P.o,P.seed);$("console").classList.toggle("wait",!ready);if(!ready)door();draw();refresh()}
+// the gas door: nothing runs before the hack is opened
+function door(){const r=$("result");r.innerHTML=`<h2>Security door</h2><p>The gas starts when you open the hack. You have ${S.tanks} full tank${S.tanks>1?"s":""}: ${min(oxygen())} of oxygen.${S.free?"":" Value bypasses are off."}</p><div class="btns"><button class="main" id="r-go">Open the hack</button></div>`;r.hidden=false;$("stage").classList.add("done");$("r-go").onclick=enter}
+function enter(){ready=true;t0=performance.now();$("result").hidden=true;$("stage").classList.remove("done");$("console").classList.remove("wait");refresh()}
+function die(){
+  over=true;dead=true;clearInterval(demo);demo=0;if(!helped){S.done.push({m:"gas",l:S.level,s:oxygen(),c:clicks,h:hints.length,f:freeN,dead:1});S.done=S.done.slice(-1000);save()}
+  $("clock").textContent=time(oxygen())+", "+clicks+" clicks";const near=nearest(P,x,locked);card("Out of oxygen",`<p>You passed out after ${min(oxygen())}.${near?` The nearest solution was ${near.c} click${near.c===1?"":"s"} away.`:""}</p>`);refresh()}
+function change(i,d,free){
+  if(over||!ready||locked.has(i)&&!free)return;
+  x[i]=(x[i]+d+10)%10;if(!free)clicks++;hist.push({x:[...x],o:outs(x),i,d,free});numbers();refresh();if(S.mode!=="sort"&&solved())finish()}
+function finish(){
+  over=true;clearInterval(demo);demo=0;const sec=(performance.now()-t0)/1000;
+  if(!helped){S.done.push({m:S.mode,l:S.level,s:Math.round(sec*10)/10,c:clicks,h:hints.length,f:freeN});S.done=S.done.slice(-1000);save()}
+  const way=nearest({...P},P.start2,S.mode==="end"?locked:new Set());
+  card(helped?"Solved for you":"Hacked!",`<p>${time(sec)}, ${clicks} click${clicks===1?"":"s"}${hints.length?`, ${hints.length} hint${hints.length>1?"s":""}`:""}${freeN?`, ${freeN} free digit${freeN>1?"s":""}`:""}.${S.mode==="gas"?` ${min(Math.ceil(Math.max(0,oxygen()-sec)))} of oxygen left.`:""} The shortest way from the start was ${way?way.c:"?"} clicks. ${P.all.length===1?"This was the only solution.":`This puzzle has ${P.all.length.toLocaleString("en")} solutions.`}</p>`);refresh()}
+function card(head,html){const r=$("result");r.innerHTML=`<h2>${head}</h2>${html}${dead?"<details><summary>Show the formulas</summary>":"<div>"}${P.f.map((e,k)=>`<div class="formula">${name(k)} = ${text(e)}</div>`).join("")}${dead?"</details>":"</div>"}<div class="btns"><button class="main" id="r-new">${S.mode==="gas"?"Next door":"Next puzzle"}</button><button id="r-again">Same puzzle again</button></div>`;
+  r.hidden=false;$("stage").classList.add("done");const go=f=>()=>{f();if(!ready)enter()};$("r-new").onclick=go(fresh);$("r-again").onclick=go(reset)}
+const fresh=()=>begin(options(),newSeed()), time=s=>s<60?s.toFixed(1)+" s":Math.floor(s/60)+" min "+Math.round(s%60)+" s", name=k=>P.o.m===1?"Output":P.o.m===2?["Top","Bottom"][k]:["Top","Middle","Bottom"][k];
+
+// ---------------------------------------------------------------- the console
+const svg=(t,a={},...c)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);e.append(...c);return e};
+function number(g,s,cx,cy){g.replaceChildren();const step=Math.min(48,103/s.length),h=step/.8;[...s].forEach((c,j)=>{const mx=cx+(j-(s.length-1)/2)*step,tr=`translate(${mx.toFixed(2)} ${cy}) scale(${h.toFixed(3)})`;
+  g.append(c==="-"?svg("rect",{x:-.3,y:-.05,width:.6,height:.1,transform:tr,fill:"#55ff00"}):svg("path",{d:DIGITS[+c],transform:tr,fill:"#55ff00","fill-rule":"evenodd"}))})}
+let el={};
+const phone=matchMedia("(max-width:700px)");
+function shape(){$("console").setAttribute("viewBox",phone.matches?"26 352 1086 672":"0 0 1846 1040");$("stage").style.setProperty("--shape",phone.matches?"1086/672":"1846/1040")}
+phone.addEventListener("change",shape);shape();
+function draw(){
+  const c=$("console");c.replaceChildren();el={in:[],out:[],line:[]};const T=(x,y,s,size,a={})=>svg("text",{x,y,"font-size":size,...a},s);
+  c.append(svg("rect",{x:4,y:4,width:1838,height:1032,fill:"#000",stroke:"#2b2f2d","stroke-width":8}));
+  if(S.mode==="gas"){el.gas=svg("rect",{x:8,y:8,width:1830,height:1024,fill:"url(#gas)",opacity:0});c.append(svg("defs",{},svg("linearGradient",{id:"gas",x1:0,y1:1,x2:0,y2:0},svg("stop",{offset:0,"stop-color":"#4f9e2c","stop-opacity":.75}),svg("stop",{offset:1,"stop-color":"#4f9e2c","stop-opacity":.12}))),el.gas)}
+  c.append(svg("rect",{x:200,y:100,width:614,height:138,fill:"#161816",stroke:"#55ff00","stroke-width":4}),T(507,190,"Unknown Sequence",70,{"text-anchor":"middle",textLength:596,lengthAdjust:"spacingAndGlyphs"}));
+  ["Left/Right click","white boxes to","change the numbers.","Match the green box","pairs on the right","to unlock."].forEach((s,i)=>c.append(T(1175,102+69*i,s,66,{textLength:33*s.length,lengthAdjust:"spacingAndGlyphs"})));
+  el.big=[0,1,2,3].map(i=>T(1175,585+100*i,"",96));c.append(...el.big);
+  const mid={x:319,y:424,w:340};
+  P.at.forEach(([bx,by],i)=>{const left=i<P.at.findIndex(q=>q[1]===859)||P.at.every(q=>q[1]!==859);
+    c.append(left?svg("rect",{x:bx+104,y:by+53,width:mid.x-bx-104,height:5,fill:"#fff"}):svg("rect",{x:bx+59,y:mid.y+mid.w,width:8,height:by-mid.y-mid.w,fill:"#fff"}))});
+  P.out.forEach(y=>c.append(svg("rect",{x:mid.x+mid.w,y:y+55,width:754-mid.x-mid.w,height:5,fill:"#fff"})));
+  c.append(svg("rect",{x:mid.x,y:mid.y,width:mid.w,height:mid.w,fill:"#000",stroke:"#0be000","stroke-width":4}));
+  el.junk=[0,1,2].map(i=>T(342,582+20*i,"",19,{textLength:290}));c.append(...el.junk);
+  P.at.forEach(([bx,by],i)=>{
+    const g=svg("g",{class:"box",tabindex:0,role:"spinbutton","aria-label":"Box "+L[i],"aria-valuemin":0,"aria-valuemax":9}),fill=svg("rect",{x:bx-2,y:by-2,width:108,height:108,fill:"#181818",stroke:"#fff","stroke-width":4}),num=svg("g",{});
+    g.append(svg("rect",{class:"ring",x:bx-12,y:by-12,width:128,height:128}),fill,num);
+    if(S.tags)g.append(by===859?T(bx+43,by+148,L[i],34,{class:"tag"}):T(bx-46,by+64,L[i],34,{class:"tag"}));
+    if(S.wire&&P.last&&i===P.at.length-1)g.append(svg("rect",{x:bx+59,y:by-6,width:8,height:41,fill:"#fff"}));
+    let hold=0,long=false;
+    g.addEventListener("pointerdown",e=>{if(demo)return;if(e.pointerType==="touch"){long=false;hold=setTimeout(()=>{long=true;change(i,-1)},380);return}if(e.button===0||e.button===2){e.preventDefault();change(i,e.button||e.ctrlKey?-1:1)}});
+    g.addEventListener("pointerup",e=>{if(e.pointerType==="touch"){clearTimeout(hold);if(!long&&!demo)change(i,1)}});g.addEventListener("pointercancel",()=>clearTimeout(hold));
+    g.addEventListener("keydown",e=>{const d={ArrowUp:1,ArrowRight:1," ":1,Enter:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d&&!demo){e.preventDefault();change(i,d)}});
+    c.append(g);el.in.push({g,fill,num,bx,by})});
+  P.out.forEach((y,k)=>{const line=svg("rect",{x:858,y:y+47,width:131,height:10});c.append(line);el.line.push(line);
+    const pair=[754,989].map(bx=>{const num=svg("g",{});c.append(svg("rect",{x:bx-2,y:y-2,width:108,height:108,fill:"#181818",stroke:"#55ff00","stroke-width":4}),num);return num});
+    number(pair[1],String(P.target[k]),989+52,y+54);el.out.push(pair[0])});
+  if(S.red){const d=svg("defs",{},svg("radialGradient",{id:"red",r:".75"},svg("stop",{offset:.3,"stop-color":"#f00","stop-opacity":0}),svg("stop",{offset:1,"stop-color":"#f00","stop-opacity":.42})));c.append(d,svg("rect",{x:0,y:0,width:1846,height:1040,fill:"url(#red)","pointer-events":"none",class:"flash"}))}
+  junk();numbers()}
+function numbers(){const o=outs(x);el.in.forEach((b,i)=>{number(b.num,String(x[i]),b.bx+52,b.by+54);b.fill.setAttribute("fill",locked.has(i)?"#005c08":"#181818");b.g.setAttribute("aria-valuenow",x[i]);if(locked.has(i))b.g.setAttribute("aria-disabled","true")});
+  P.out.forEach((y,k)=>{number(el.out[k],String(o[k]),754+52,y+54);el.line[k].setAttribute("fill",o[k]===P.target[k]?"#0f0":"#f00")})}
+function junk(){const a="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz[]{}^_|~";for(const e of el.junk)e.textContent=Array.from({length:29},()=>a[Math.floor(Math.random()*a.length)]).join("")}
+
+// ---------------------------------------------------------------- the coach: only uses what the player can see
+const B=i=>`<b>${L[i]}</b>`, list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+function coach(){
+  const n=P.o.n,open=[...Array(n).keys()].filter(i=>!locked.has(i)),h=hist[hist.length-1],o=h.o;
+  if(!ready)return"Press <b>Open the hack</b> when you are ready. The oxygen runs from that moment.";
+  if(dead)return"Out of oxygen. Try the same door again, you already know a part of it. At 2:20 at the latest: stop thinking and sweep the last two boxes.";
+  if(over)return helped?"That was the shortest way. Try the same puzzle yourself now.":"Done. Look at the formula: can you see why each box was small or BIG?";
+  if(S.mode==="sort")return hist.length===1?"All boxes are at 0. Click one box to 1, look at the outputs, click it back. Looks small? Set the other boxes to 2 and test it once more. Then fill in your notes below and press <b>Check my notes</b>.":last(h)||"Fill in what you found out in your notes below, then press <b>Check my notes</b>.";
+  if(open.length<=2&&(S.mode==="end"||locked.size)){const seen=new Set(hist.map(q=>open.map(i=>q.x[i]).join())).size;
+    return`Only ${list(open.map(B))} ${open.length===1?"is":"are"} left: <b>stop thinking and sweep.</b> ${open.length===1?"Left-click it until the line is green.":`Left-click ${B(open[0])} nine times. Nothing? Click ${B(open[1])} once and do it again.`} Tried ${seen} of ${10**open.length}.`}
+  if(hist.length===1&&(P.o.w===1&&P.all.length>1||P.o.w===2&&P.all.length<10))return`No puzzle with that number of solutions turned up quickly. This one has ${P.all.length}. Play it, or press New puzzle.`;
+  if(hist.length===1)return P.o.n===2?"Two boxes only: sweep. Left-click A nine times. Nothing? Click B once and do it again.":`Set every box to 0. Then test one box at a time: 0, 1, back to 0. Write down small or BIG in your notes below.${wait.length?" No idea? Wait for the free digits, then sweep the last two.":""}`;
+  return last(h)||general(o)}
+function last(h){
+  if(h.i===undefined||h.free)return"";const i=h.i,run=[h];for(let j=hist.length-2;j>=0;j--){run.unshift(hist[j]);if(hist[j].i!==i||hist[j].free)break}
+  const say=[];
+  P.f.forEach((_,k)=>{const v=run.map(q=>q.o[k]),up=[];for(let j=1;j<run.length;j++){let d=run[j].x[i]-run[j-1].x[i];if(Math.abs(d)===1)up.push((v[j]-v[j-1])*d)}
+    if(!up.length)return;const now=v[v.length-1],w=P.o.m===1?"the output":"the "+name(k).toLowerCase()+" number",same=up.every(u=>u===up[0]),miss=P.target[k]-now;
+    if(!miss)say.push([5,`${name(k)} is green. Now trade: one box up, another one up or down, so that it stays green. Each pair moves the other number by a different amount, so try several pairs. Never hits? Try a 0 in a BIG box.`]);
+    else if(same&&up[0]===0)say.push([up.length>1?3:1,`${B(i)} does nothing to ${w}. Another BIG box is at 0, raise that one first.`]);
+    else if(same&&up.length>1&&Math.abs(up[0])===1)say.push([2,`${B(i)} moves ${w} by exactly 1: looks <span class="small">small</span>. Keep it for the end.`]);
+    else if(same&&up.length>1){const c=miss/up[0],to=h.x[i]+c;say.push(Number.isInteger(c)&&to>=0&&to<=9?[6,`Every click on ${B(i)} changes ${w} by ${Math.abs(up[0]).toLocaleString("en")}. Count: with ${B(i)} at <b>${to}</b> it hits ${P.target[k].toLocaleString("en")}.`]:[3,`Every click on ${B(i)} changes ${w} by ${Math.abs(up[0]).toLocaleString("en")}, but that never lands on ${P.target[k].toLocaleString("en")}. Another box has to change too.`])}
+    else if(!same)say.push([4,`The jumps of ${w} change with every click on ${B(i)}: it is squared. Small changes only.`])});
+  say.sort((a,b)=>b[0]-a[0]);return say.length?say[0][1]:""}
+function general(o){
+  const far=o.findIndex((v,k)=>Math.abs(v)>1000&&Math.abs(P.target[k])<100);if(far>=0)return`${name(far)}: the number is huge and the target is small. Try a 0 in a BIG box. Often right, not always.`;
+  const near=o.findIndex((v,k)=>v!==P.target[k]&&Math.abs(v-P.target[k])<=9);if(near>=0)return`${name(near)} is only ${Math.abs(o[near]-P.target[near])} away. Use a <span class="small">small</span> box to hit it. No small box can fix it? Then change a BIG one.`;
+  return"Pick one output and change only its BIG boxes until you are about 9 or less away. Click the same box twice to see how it behaves."}
+function giveHint(){
+  if(over||demo||!ready)return;const n=P.o.n,open=[...Array(n).keys()].filter(i=>!locked.has(i)),near=nearest(P,x,locked),k=hints.length;
+  if(S.mode==="sort"){const i=k%n;hints.push(`${B(i)} is ${P.f.map((_,q)=>(P.small[q][i]?'<span class="small">small</span>':'<span class="big">BIG</span>')+(P.o.m>1?" for "+name(q).toLowerCase():"")).join(", ")}.`)}
+  else if(k===0)hints.push(P.f.map((_,q)=>{const s=open.filter(i=>P.small[q][i]).map(B),b=open.filter(i=>!P.small[q][i]).map(B);return`${name(q)}: ${b.length?`<span class="big">BIG</span> ${list(b)}`:"no BIG boxes"}${s.length?`, <span class="small">small</span> ${list(s)}`:""}.`}).join(" "));
+  else if(k===1&&near){const ok=open.filter(i=>near.s[i]===x[i]).map(B);hints.push(ok.length?`For the nearest solution ${list(ok)} ${ok.length>1?"are":"is"} already right.`:"Every open box has to change for the nearest solution.")}
+  else if(k-2<P.f.length)hints.push(`<span class="formula">${name(k-2)} = ${text(P.f[k-2])}</span>`);
+  else if(near){const i=open.find(i=>near.s[i]!==x[i]);hints.push(i===undefined?"Everything is right.":`Set ${B(i)} to <b>${near.s[i]}</b>.`)}
+  else hints.push("No solution left with these fixed digits. Start over.");
+  refresh();tab("coach")}
+function play(){
+  if(over||!ready)return;if(demo){clearInterval(demo);demo=0;refresh();return}const near=nearest(P,x,locked);if(!near)return;helped=true;
+  demo=setInterval(()=>{const i=x.findIndex((v,j)=>v!==near.s[j]);if(i<0||over){clearInterval(demo);demo=0;if(S.mode==="sort")checkNotes();return}change(i,Math.sign(steps(x[i],near.s[i])))},230);refresh()}
+
+// ---------------------------------------------------------------- side panel
+function refresh(){
+  $("tip").innerHTML=S.tips||S.mode==="sort"?coach():'<span class="note">Live tips are off (Settings).</span>';
+  $("hintbox").innerHTML=hints.length?`<h2>Hints</h2><ol class="hints">${hints.map(h=>`<li>${h}</li>`).join("")}</ol>`:"";
+  $("notes").innerHTML=`<tr><th></th>${x.map((_,i)=>`<th>${L[i]}</th>`).join("")}</tr>`+marks.map((r,k)=>`<tr><th>${name(k)}</th>${r.map((m,i)=>`<td class="${m.cls||""}"><button data-k="${k}" data-i="${i}" aria-label="${name(k)}, box ${L[i]}: ${m.v||m||"not known"}"><span class="${(m.v||m)==="BIG"?"big":(m.v||m)==="small"?"small":"note"}">${m.v||m||"?"}</span></button></td>`).join("")}</tr>`).join("");
+  $("trybox").hidden=!S.list;const f=v=>(v||0).toLocaleString("en");
+  $("tries").innerHTML=`<tr><th>${x.map((_,i)=>L[i]).join(" ")}</th>${P.f.map((_,k)=>`<th>${name(k)}</th>`).join("")}</tr>`+hist.slice(-12).reverse().map((h,j,a)=>{const b=hist[hist.indexOf(h)-1];return`<tr><td>${h.x.map((d,i)=>h.i===i?`<b>${d}</b>`:d).join(" ")}${h.free?" free":""}</td>${h.o.map((v,k)=>{const d=b?v-b.o[k]:0;return`<td>${f(v)} <span class="note">${b?(d>0?"+":"")+f(d):""}</span></td>`}).join("")}</tr>`}).join("");
+  $("demo").textContent=demo?"Stop":"Play it for me";$("demo").disabled=over||!ready||S.mode==="sort";$("hint").disabled=over||!ready;$("air").hidden=S.mode!=="gas";
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===S.mode));document.querySelectorAll("[data-level]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.level===S.level));tick()}
+function checkNotes(){
+  let ok=0,all=0;marks=marks.map((r,k)=>r.map((m,i)=>{const v=m.v||m;all++;const right=v===(P.small[k][i]?"small":"BIG");ok+=right;return v?{v,cls:right?"ok":"no"}:""}));const full=marks.every(r=>r.every(m=>m));
+  $("checked").textContent=ok===all?"All right!":`${ok} of ${all} right. ${full?"Red ones are wrong.":"Fields with ? are still open."}`;
+  if(S.mode==="sort"&&full&&!over){over=true;const sec=(performance.now()-t0)/1000;if(!hints.length){S.done.push({m:"sort",l:S.level,s:Math.round(sec*10)/10,c:clicks,h:0,f:0,r:ok/all});save()}
+    card(ok===all?"All right!":`${ok} of ${all} right`,`<p>Boxes that are added or subtracted at the very outside are <span class="small">small</span>, all others are <span class="big">BIG</span>.</p>`)}
+  else if(S.mode!=="sort")hints.length||hints.push("You checked your notes.");
+  refresh()}
+function tick(){
+  if(!P)return;if(!ready)t0=performance.now();
+  if(S.mode==="gas"){
+    if(!over)air=Math.max(0,oxygen()-(performance.now()-t0)/1000);
+    if($("tanks").children.length!==S.tanks)$("tanks").innerHTML='<div class="tank"><i></i></div>'.repeat(S.tanks);
+    [...$("tanks").children].forEach((e,i)=>e.firstChild.style.transform=`scaleX(${Math.min(1,Math.max(0,air/S.air-i))})`);
+    $("airtext").textContent=min(Math.ceil(air));$("air").classList.toggle("low",air<=20);if(el.gas)el.gas.setAttribute("opacity",(1-air/oxygen()).toFixed(3));
+    if(!over&&air<=0){die();return}}
+  const s=over?null:(performance.now()-t0)/1000*(S.mode==="play"?S.speed:1);
+  if(!over&&nextFree!==null&&s>=nextFree){const near=P.order.find(i=>!locked.has(i));freeN++;wait.shift();nextFree=wait.length&&P.o.n-freeN>0?nextFree+wait[0]:null;locked.add(near);const d=P.sol[near]-x[near];change(near,d,true)}
+  const left=nextFree===null?null:Math.max(0,Math.ceil(nextFree-s));
+  if(!over){$("clock").textContent=time((performance.now()-t0)/1000)+", "+clicks+" clicks"+(phone.matches&&left!==null?", bypass in "+left+" s":"")}
+  const big=S.mode==="sort"?["Small or BIG?","Test every box,","then fill in","your notes."]:dead?["Out of","oxygen.","",""]:over?["Access","granted.","",""]:full()&&P.o.n>2&&!S.free?["Value bypasses","are off.","",""]:[`(${locked.size}/${P.o.n}) Values`,"bypassed.",left===null?"":"Next solve in",left===null?"":`${left} seconds.`];
+  el.big.forEach((e,i)=>{if(e.textContent!==big[i]){e.textContent=big[i];e.setAttribute("textLength",Math.max(1,46*big[i].length));e.setAttribute("lengthAdjust","spacingAndGlyphs")}})}
+function stats(){
+  const M={play:"Full hack",end:"Last two boxes",sort:"Small or BIG"},med=a=>{a=[...a].sort((p,q)=>p-q);return a.length?a[Math.floor(a.length/2)]:0};let h="";
+  for(const m in M){const rows=[1,2,3,4,0].map(l=>{const d=S.done.filter(q=>q.m===m&&q.l===l);if(!d.length)return"";const t=d.map(q=>q.s),own=d.filter(q=>!q.h&&!q.f).map(q=>q.s);
+      return`<tr><td>${l||"Custom"}</td><td>${d.length}</td><td>${time(Math.min(...t))}</td><td>${time(med(t.slice(-10)))}</td><td>${m==="sort"?Math.round(100*d.slice(-10).reduce((s,q)=>s+q.r,0)/Math.min(10,d.length))+"%":own.length?`${own.length}, best ${time(Math.min(...own))}`:"none yet"}</td></tr>`}).join("");
+    if(rows)h+=`<h2>${M[m]}</h2><table class="guide"><tr><th>Level</th><th>${m==="sort"?"Done":"Solved"}</th><th>Best</th><th>Typical, last 10</th><th>${m==="sort"?"Right":"All by yourself"}</th></tr>${rows}</table>`}
+  const g=[1,2,3,4,0].map(l=>{const d=S.done.filter(q=>q.m==="gas"&&q.l===l);if(!d.length)return"";const z=d.slice(-10),a=z.filter(q=>!q.dead).map(q=>q.s),b=d.filter(q=>!q.dead).map(q=>q.s);
+    return`<tr><td>${l||"Custom"}</td><td>${d.length}</td><td>${a.length} of ${z.length}</td><td>${a.length?time(Math.max(...a)):"none"}</td><td>${b.length?time(Math.min(...b)):"none"}</td></tr>`}).join("");
+  const gas=g?`<h2>Gas door</h2><table class="guide"><tr><th>Level</th><th>Doors</th><th>Survived, last 10</th><th>Slowest, last 10</th><th>Best</th></tr>${g}</table><p class="note">Good goal for Level 3: 10 of 10, and the slowest one under 1 min 40 s. Then one tank is enough.</p>`:"";
+  if(h)h+='<p class="note">All by yourself = no hints and no value bypasses.</p>';$("stats").innerHTML=gas+h||"<h2>Nothing here yet</h2><p>Solve a puzzle and your times show up here.</p>"}
+function tab(t){for(const k of["coach","guide","set","stats"]){$("t-"+k).setAttribute("aria-selected",k===t);$("p-"+k).hidden=k!==t}if(t==="stats")stats()}
+
+// ---------------------------------------------------------------- controls
+for(const k of["coach","guide","set","stats"])$("t-"+k).onclick=()=>tab(k);
+$("new").onclick=fresh;$("again").onclick=reset;$("hint").onclick=giveHint;$("demo").onclick=play;$("check").onclick=checkNotes;
+$("clear").onclick=()=>{marks=marks.map(r=>r.map(()=>""));$("checked").textContent="";refresh()};
+$("notes").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k,i=+b.dataset.i,v=marks[k][i].v||marks[k][i];marks[k][i]={"":"small",small:"BIG",BIG:""}[v];refresh();$("notes").querySelector(`[data-k="${k}"][data-i="${i}"]`).focus()};
+$("modes").onclick=e=>{const m=e.target.dataset.mode;if(m){S.mode=m;if(m==="gas")S.level=3;save();fresh();tab("coach")}};
+$("levels").onclick=e=>{const l=e.target.dataset.level;if(l!==undefined){S.level=+l;save();fresh();if(!S.level)tab("set")}};
+const bind=(id,key,custom)=>{const e=$("s-"+id),box=e.type==="checkbox";box?e.checked=S[key]:e.value=S[key];e.onchange=()=>{
+  let v=box?e.checked:+e.value;if(e.type==="number"){v=Math.round(Math.min(+e.max,Math.max(+e.min,v||+e.min)));e.value=v}S[key]=v;if(custom)S.level=0;save();if(custom||key==="zero")fresh();else if(key==="tanks"||key==="air"){if(S.mode==="gas")reset()}else if(key==="free"&&!v&&ready){wait=[];nextFree=null;refresh()}else if(key==="free"||key==="speed")reset();else{draw();refresh()}}};
+[["n","n",1],["m","m",1],["k","k",1],["c","c",1],["q","q",1],["w","w",1],["free","free"],["speed","speed"],["tanks","tanks"],["air","air"],["zero","zero"],["tags","tags"],["wire","wire"],["red","red"],["tips","tips"],["list","list"]].forEach(a=>bind(...a));
+$("load").onclick=()=>{const c=fromCode($("code").value);$("codemsg").textContent=c?"Loaded.":"That is not a puzzle code. It looks like this: 4299900-K3F9ZT";if(c)openCode(c)};
+function openCode(c){
+  const lv=[1,2,3,4].find(l=>LEVEL[l].n===c.o.n&&LEVEL[l].m===c.o.m&&c.o.k===9&&c.o.c===9&&c.o.q===9&&c.o.w===0);S.level=lv||0;if(S.mode!=="gas")S.mode="play";S.zero=c.o.zero;$("s-zero").checked=S.zero;if(!lv){Object.assign(S,c.o);for(const k of"nmkcqw")$("s-"+k).value=S[k]}save();begin(c.o,c.seed)}
+$("copy").onclick=async()=>{$("code").select();try{await navigator.clipboard.writeText($("code").value)}catch{document.execCommand("copy")}$("codemsg").textContent="Copied."};
+let sure=0;$("wipe").onclick=()=>{if(!sure){$("wipe").textContent="Really delete? Click again";sure=setTimeout(()=>{sure=0;$("wipe").textContent="Delete my progress"},4000);return}clearTimeout(sure);sure=0;$("wipe").textContent="Delete my progress";S.done=[];save();stats()};
+$("console").addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toUpperCase(),i=L.indexOf(k);
+  if(k.length===1&&i>=0&&i<P.o.n){if(!demo)change(i,e.shiftKey?-1:1)}else if(k==="N")fresh();else if(k==="R")reset();else if(k==="H")giveHint()});
+setInterval(tick,200);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>!document.hidden&&junk(),140);
+tab("coach");{const c=fromCode(location.hash.slice(1));c?openCode(c):fresh()}
+</script>
+</body>
+</html>
