@@ -30,7 +30,7 @@ Doors and crates in Isle are locked with a puzzle called **Unknown Sequence**: a
 
 | Exercise | Purpose |
 |---|---|
-| **Full hack** | Random puzzles of Levels 1 to 4 as in the game, or custom ones with up to 10 inputs and 6 outputs |
+| **Full hack** | Random puzzles of Levels 1 to 4 as in the game, or custom ones with as many inputs and outputs as your computer can take |
 | **SUPER HARD** | 7 inputs and 4 outputs. Not in the game, and not fair |
 | **Small or BIG** | Trains the most important step: identifying what each box does |
 | **Last two boxes** | Trains a fast finish |

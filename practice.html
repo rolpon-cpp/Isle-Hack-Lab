@@ -28,6 +28,8 @@ header h1{font:600 17px/1 var(--mono);margin:0;letter-spacing:.02em}
 main{padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0;overflow:auto}
 #stage{flex:1 1 auto;min-height:260px;position:relative;display:flex;align-items:center;justify-content:center}
 #console{width:100%;height:100%;max-height:100%;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#which[hidden]{display:none}
+#stage.huge{display:block;overflow:auto;aspect-ratio:auto}#stage.huge #console{display:block;height:auto;max-height:none}
 #console text{font-family:var(--mono);fill:var(--green)}
 .box{cursor:pointer;outline:none}
 .box:focus-visible .ring{stroke:var(--small)}
@@ -91,7 +93,7 @@ th{color:var(--dim)}
 .row input[type=number]{width:74px}
 .row input[type=checkbox]{width:18px;height:18px;accent-color:#5fae34}
 #code{width:100%;font-family:var(--mono)}
-#result{position:absolute;right:0;top:50%;transform:translateY(-50%);width:36.5%;max-height:100%;overflow:auto;font-size:14px;background:#10160f;border:1px solid #3d7a1e;border-radius:6px;padding:14px 18px;box-shadow:0 12px 40px #000c}
+#result{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,92%);max-height:100%;overflow:auto;font-size:14px;background:#10160f;border:1px solid #3d7a1e;border-radius:6px;padding:14px 18px;box-shadow:0 12px 40px #000c}
 #result[hidden]{display:none}
 #result h2{margin:0 0 4px}
 summary{cursor:pointer}
@@ -100,6 +102,7 @@ ol,ul{margin:0 0 8px;padding-left:22px}
 li{margin-bottom:4px}
 @media(max-width:1000px){#console.wait{display:none}#app{display:block;height:auto}main{overflow:visible}#stage{min-height:0;aspect-ratio:var(--shape,1846/1040)}aside{border-left:0;border-top:1px solid var(--line)}
  #result{position:static;transform:none;width:auto;margin-top:8px}#stage.done{aspect-ratio:auto;flex-direction:column}}
+@media(max-width:1000px){#stage.huge{max-height:80vh;aspect-ratio:auto}}
 @media(max-width:700px){main{padding:8px}header{padding:8px}.group>span{display:none}#bar button,#levels button,#modes button{padding:8px 12px}#modes button{flex:1 1 auto}.box{touch-action:manipulation}}
 @media(prefers-reduced-motion:no-preference){.flash{animation:flash 1.6s ease-in-out infinite}}
 @keyframes flash{0%,100%{opacity:.25}50%{opacity:.9}}
@@ -137,6 +140,7 @@ li{margin-bottom:4px}
     <div id="hintbox"></div>
     <h2>Your notes: small or BIG?</h2>
     <p class="note" id="notehelp">Click a field to change it. <span class="small">small</span> = moves the output by exactly 1 per click, always. <span class="big">BIG</span> = anything else.</p>
+    <label class="row" id="which" hidden>Notes and clicks for <select id="shown"></select></label>
     <table id="notes"></table><div class="btns"><button id="check">Check my notes</button><button id="clear">Clear</button></div><p class="note" id="checked" role="status"></p>
     <div id="trybox"><h2>Your last clicks</h2><table class="nums" id="tries"></table></div>
   </section>
@@ -145,6 +149,8 @@ li{margin-bottom:4px}
     <h2>The one rule</h2><p><b>When only 2 boxes are left, stop thinking and sweep.</b> Left-click box 1 nine times, so that it shows every digit once. Nothing? Click box 2 once, then box 1 nine times again. Repeat. At most 99 clicks, and it always works, because the free digits belong to a real solution.</p>
     <h2>Way 1: no thinking</h2><p>Wait for free digits (value bypasses), then sweep the last two boxes. With value bypasses switched off, use Way 2.</p>
     <table class="guide"><tr><th>Level</th><th>Boxes</th><th>Wait for</th><th>Time</th></tr><tr><td>1</td><td>2</td><td>nothing</td><td>0:00</td></tr><tr><td>2</td><td>3</td><td>1 free digit</td><td>1:00</td></tr><tr><td>3</td><td>4</td><td>2 free digits</td><td>2:20</td></tr><tr><td>4</td><td>5</td><td>3 free digits</td><td>4:00</td></tr></table>
+    <h2>Value bypasses</h2><p>The game fills in one right digit after 60 seconds, the next one 80 seconds later and a third one 100 seconds later. Then the solver halts.</p>
+    <table class="guide"><tr><th>Level</th><th>1:00</th><th>2:20</th><th>4:00</th></tr><tr><td>1</td><td colspan="3">does not work</td></tr><tr><td>2</td><td>1 of 3</td><td>2 of 3</td><td>3 of 3, solved completely</td></tr><tr><td>3</td><td>1 of 4</td><td>2 of 4</td><td>3 of 4, halted</td></tr><tr><td>4</td><td>1 of 5</td><td>2 of 5</td><td>3 of 5, halted</td></tr></table>
     <p class="note">In the game, keep the hack open while you wait: closing it seems to start the timer again.</p>
     <h2>Way 2: a little thinking, faster</h2>
     <ol><li>Set every box to 0.</li><li>Click one box to 1, look at the outputs, click it back to 0. Moved by exactly 1: <span class="small">small</span>. Anything else, also nothing: <span class="big">BIG</span>. Do this for every box. To be sure about a small one, set the other boxes to 2 and test it again: still exactly 1? Then it really is small.</li>
@@ -163,19 +169,20 @@ li{margin-bottom:4px}
       <tr><td>A box does nothing</td><td>Another BIG box is at 0: raise that one first</td></tr><tr><td>Huge output, small target</td><td>Try a 0 in a BIG box (often right, not always)</td></tr>
       <tr><td>The number is close, but no small box can fix it</td><td>Wrong combination: change a BIG box</td></tr></table>
     <h2>How the hidden formulas are built</h2><p>Each output has its own formula. It uses every box once, with plus, minus, times, squares and small numbers, one step around the other. For example: <span class="formula">C &times; (B &minus; A &times; D) &minus; 8</span>. Boxes added or subtracted at the very outside are small, all others are BIG.</p>
-    <h2>Keys</h2><table class="guide"><tr><td>A, B, C ...</td><td>that box +1</td></tr><tr><td>Shift + A, B, C ...</td><td>that box -1</td></tr><tr><td>N</td><td>new puzzle</td></tr><tr><td>R</td><td>start over</td></tr><tr><td>H</td><td>hint (with 8 boxes or more: box H)</td></tr><tr><td>X</td><td>switch oxygen tank</td></tr><tr><td>M</td><td>sound on or off</td></tr></table><p class="note">On a touch screen: tap +1, hold -1. On a Mac: Ctrl + click is also -1.</p>
+    <h2>Keys</h2><table class="guide"><tr><td>A, B, C ...</td><td>that box +1</td></tr><tr><td>Shift + A, B, C ...</td><td>that box -1</td></tr><tr><td>N</td><td>new puzzle</td></tr><tr><td>R</td><td>start over</td></tr><tr><td>H</td><td>hint</td></tr><tr><td>X</td><td>switch oxygen tank</td></tr><tr><td>M</td><td>sound on or off</td></tr></table><p class="note">A letter that is the name of a box always clicks that box, also H, M, N, R and X. After Z come AA, AB and so on: click those.</p><p class="note">On a touch screen: tap +1, hold -1. On a Mac: Ctrl + click is also -1.</p>
     <h2>About this page</h2><p class="note">Unofficial fan project. Made with AI: the code and texts were written by Claude (Anthropic) and can contain mistakes. The console sounds come from Isle, all other recordings are public domain.</p>
   </section>
   <section class="page" id="p-set" role="tabpanel" aria-labelledby="t-set" hidden>
     <h2>Difficulty (for Custom)</h2><p class="note">Changing one of these switches to Custom and makes a new puzzle.</p>
-    <label class="row">White boxes <input type="number" id="s-n" min="2" max="10"></label>
-    <label class="row">Outputs <input type="number" id="s-m" min="1" max="6"></label>
+    <label class="row">White boxes <input type="number" id="s-n" min="2"></label>
+    <label class="row">Outputs <input type="number" id="s-m" min="1"></label>
+    <p class="note" id="sizemsg" role="status"></p>
     <label class="row">Extra numbers in a formula <select id="s-k"><option value="9">like in the game</option><option value="0">none</option><option value="1">1</option><option value="2">2</option><option value="4">4</option></select></label>
     <label class="row">Largest extra number <input type="number" id="s-c" min="1" max="20"></label>
     <label class="row">Squares <select id="s-q"><option value="9">like in the game</option><option value="0">none</option><option value="1">always one</option><option value="2">always two</option></select></label>
     <label class="row">Solutions <select id="s-w"><option value="0">any number</option><option value="1">exactly one (hard)</option><option value="2">at least ten (easy)</option></select></label>
-    <p class="note">The game goes up to 5 boxes and 2 outputs. With 7 boxes or more the number of solutions is not counted, and hints lead to the one that is known.</p>
-    <h2>Value bypasses</h2><p class="note">The game fills in a digit after 60, 80 and 100 seconds. The switch below the console turns that off, then you solve everything yourself.</p>
+    <p class="note">The game goes up to 5 boxes and 2 outputs. There is no upper limit here: above 10 boxes or 6 outputs the console turns into a list that you can scroll. Only your computer sets the limit, and the page asks before a size that could freeze it. With 7 boxes or more the number of solutions is not counted, and hints lead to the one that is known.</p>
+    <h2>Value bypasses</h2><p class="note">Like in the game, a right digit is filled in after 1:00, 2:20 and 4:00, then the solver halts. Level 2 is solved completely that way, Level 1 has no bypasses. The switch below the console turns that off, then you solve everything yourself.</p>
     <label class="row">Bypass timer <select id="s-speed"><option value="1">like in the game</option><option value="3">3 times faster</option><option value="10">10 times faster</option></select></label>
     <h2>Gas door</h2><p class="note">Measured in the game on 28 December 2026: a full tank holds 1,000 oxygen and lasts 1:46. Without oxygen you lose health and die after about 66 seconds.</p>
     <label class="row">Full oxygen tanks <select id="s-tanks"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label>
@@ -206,7 +213,8 @@ li{margin-bottom:4px}
 const DIGITS=["M-0.039 -0.513L-0.058 -0.506L-0.086 -0.483L-0.121 -0.474L-0.134 -0.466L-0.200 -0.394L-0.237 -0.343L-0.248 -0.317L-0.265 -0.289L-0.276 -0.244L-0.297 -0.198L-0.302 -0.179L-0.302 -0.037L-0.310 -0.006L-0.310 0.009L-0.302 0.050L-0.304 0.190L-0.300 0.207L-0.269 0.244L-0.267 0.282L-0.254 0.312L-0.207 0.390L-0.151 0.450L-0.112 0.478L-0.086 0.491L-0.054 0.494L-0.015 0.506L0.045 0.506L0.099 0.489L0.149 0.459L0.228 0.379L0.297 0.241L0.300 0.179L0.310 0.149L0.315 0.121L0.312 -0.123L0.300 -0.177L0.300 -0.205L0.280 -0.246L0.272 -0.284L0.228 -0.371L0.213 -0.390L0.142 -0.461L0.101 -0.489L0.080 -0.500L0.037 -0.513ZM0.188 -0.142L0.198 -0.134L0.205 -0.121L0.209 -0.101L0.228 -0.065L0.233 -0.041L0.233 0.065L0.209 0.119L0.198 0.181L0.198 0.237L0.170 0.269L0.162 0.310L0.091 0.384L0.069 0.394L0.002 0.407L-0.037 0.399L-0.060 0.386L-0.127 0.319L-0.144 0.284L-0.144 0.263L-0.140 0.250L-0.125 0.226L-0.075 0.175L-0.062 0.147L-0.030 0.101L0.060 0.002L0.078 -0.030L0.140 -0.110L0.170 -0.138ZM0.052 -0.407L0.129 -0.338L0.153 -0.302L0.153 -0.278L0.116 -0.216L0.080 -0.179L0.052 -0.140L0.013 -0.101L-0.011 -0.054L-0.067 0.004L-0.093 0.041L-0.110 0.080L-0.151 0.123L-0.177 0.142L-0.190 0.144L-0.203 0.131L-0.203 0.071L-0.213 0.034L-0.213 -0.073L-0.203 -0.114L-0.203 -0.168L-0.196 -0.203L-0.177 -0.237L-0.159 -0.278L-0.144 -0.302L-0.131 -0.336L-0.112 -0.358L-0.093 -0.371L-0.067 -0.397L-0.052 -0.407L-0.037 -0.412L0.039 -0.412Z", "M0.013 -0.511L-0.013 -0.504L-0.050 -0.481L-0.095 -0.463L-0.127 -0.442L-0.168 -0.425L-0.190 -0.407L-0.224 -0.392L-0.239 -0.373L-0.239 -0.347L-0.235 -0.334L-0.218 -0.321L-0.190 -0.325L-0.149 -0.341L-0.114 -0.345L-0.069 -0.362L-0.054 -0.362L-0.045 -0.358L-0.037 -0.347L-0.034 0.463L-0.028 0.483L-0.013 0.494L0.050 0.494L0.065 0.487L0.073 0.478L0.082 0.448L0.082 -0.476L0.078 -0.489L0.065 -0.504L0.050 -0.511Z", "M-0.078 -0.502L-0.168 -0.459L-0.241 -0.390L-0.254 -0.366L-0.252 -0.345L-0.241 -0.330L-0.220 -0.315L-0.196 -0.312L-0.179 -0.321L-0.140 -0.360L-0.116 -0.377L-0.058 -0.405L-0.043 -0.409L0.047 -0.407L0.119 -0.371L0.153 -0.336L0.166 -0.310L0.175 -0.267L0.196 -0.231L0.196 -0.203L0.172 -0.159L0.168 -0.142L0.157 -0.121L0.142 -0.099L0.127 -0.060L0.024 0.047L-0.047 0.097L-0.088 0.138L-0.108 0.179L-0.168 0.239L-0.196 0.274L-0.216 0.312L-0.263 0.381L-0.269 0.409L-0.269 0.453L-0.265 0.474L-0.250 0.489L-0.233 0.494L0.265 0.494L0.280 0.489L0.293 0.478L0.297 0.470L0.302 0.427L0.295 0.407L0.287 0.399L0.276 0.394L-0.114 0.392L-0.125 0.388L-0.134 0.377L-0.131 0.356L-0.095 0.302L-0.032 0.233L0.131 0.071L0.226 -0.030L0.244 -0.071L0.269 -0.110L0.276 -0.138L0.300 -0.205L0.300 -0.250L0.293 -0.278L0.272 -0.341L0.259 -0.366L0.226 -0.412L0.162 -0.466L0.112 -0.494L0.062 -0.509L-0.030 -0.511Z", "M-0.065 -0.511L-0.084 -0.509L-0.112 -0.500L-0.170 -0.470L-0.185 -0.466L-0.198 -0.457L-0.226 -0.427L-0.233 -0.412L-0.233 -0.399L-0.222 -0.377L-0.203 -0.358L-0.194 -0.353L-0.183 -0.353L-0.168 -0.360L-0.138 -0.384L-0.082 -0.407L0.041 -0.407L0.056 -0.401L0.112 -0.356L0.157 -0.297L0.168 -0.265L0.166 -0.241L0.140 -0.200L0.129 -0.166L0.106 -0.136L0.084 -0.119L0.047 -0.112L0.011 -0.091L-0.015 -0.082L-0.069 -0.080L-0.088 -0.073L-0.095 -0.067L-0.101 -0.050L-0.101 -0.015L-0.095 0.000L-0.082 0.009L-0.056 0.011L-0.013 0.022L0.045 0.022L0.058 0.028L0.080 0.047L0.110 0.056L0.127 0.067L0.155 0.106L0.166 0.136L0.166 0.269L0.159 0.284L0.142 0.304L0.127 0.345L0.112 0.358L0.091 0.366L0.067 0.384L0.041 0.394L-0.037 0.405L-0.084 0.394L-0.112 0.392L-0.134 0.381L-0.183 0.332L-0.194 0.328L-0.218 0.328L-0.231 0.334L-0.263 0.371L-0.269 0.384L-0.269 0.401L-0.263 0.416L-0.228 0.453L-0.159 0.489L-0.119 0.496L-0.069 0.509L0.011 0.509L0.050 0.496L0.086 0.494L0.101 0.489L0.159 0.455L0.209 0.407L0.231 0.381L0.248 0.353L0.272 0.300L0.280 0.263L0.282 0.194L0.276 0.159L0.267 0.138L0.263 0.101L0.220 0.034L0.177 -0.009L0.164 -0.017L0.144 -0.041L0.144 -0.050L0.151 -0.065L0.164 -0.078L0.188 -0.091L0.203 -0.106L0.228 -0.147L0.263 -0.228L0.267 -0.248L0.267 -0.272L0.254 -0.317L0.207 -0.409L0.188 -0.431L0.153 -0.457L0.082 -0.498L0.047 -0.509Z", "M0.129 -0.506L0.108 -0.500L0.082 -0.476L0.062 -0.444L0.039 -0.416L0.026 -0.390L0.011 -0.373L-0.009 -0.338L-0.034 -0.306L-0.045 -0.284L-0.060 -0.267L-0.075 -0.237L-0.095 -0.216L-0.108 -0.192L-0.129 -0.164L-0.142 -0.136L-0.162 -0.114L-0.196 -0.065L-0.218 -0.024L-0.265 0.039L-0.278 0.067L-0.308 0.112L-0.315 0.138L-0.315 0.172L-0.306 0.196L-0.297 0.205L-0.282 0.211L0.045 0.211L0.062 0.218L0.075 0.231L0.082 0.248L0.080 0.448L0.084 0.466L0.093 0.481L0.103 0.489L0.125 0.496L0.157 0.496L0.185 0.489L0.194 0.481L0.200 0.461L0.200 0.241L0.207 0.226L0.228 0.211L0.293 0.211L0.308 0.205L0.321 0.194L0.330 0.179L0.334 0.149L0.325 0.129L0.302 0.114L0.282 0.110L0.231 0.112L0.216 0.106L0.203 0.086L0.200 -0.478L0.196 -0.489L0.179 -0.502ZM0.086 -0.295L0.093 -0.289L0.099 -0.272L0.099 0.073L0.093 0.091L0.078 0.106L0.050 0.112L-0.162 0.112L-0.179 0.108L-0.188 0.099L-0.190 0.088L-0.168 0.041L-0.112 -0.034L-0.095 -0.069L-0.043 -0.138L-0.030 -0.166L-0.011 -0.190L0.006 -0.220L0.028 -0.246L0.041 -0.274L0.056 -0.289L0.073 -0.297Z", "M-0.207 -0.509L-0.222 -0.502L-0.231 -0.494L-0.237 -0.472L-0.235 -0.177L-0.252 -0.108L-0.269 -0.067L-0.269 -0.039L-0.259 -0.013L-0.235 0.011L-0.220 0.017L-0.198 0.019L-0.177 0.011L-0.121 -0.039L-0.108 -0.045L-0.050 -0.058L-0.006 -0.075L0.019 -0.073L0.045 -0.058L0.086 -0.043L0.142 0.004L0.168 0.041L0.196 0.073L0.200 0.097L0.200 0.263L0.194 0.278L0.114 0.366L0.093 0.386L0.065 0.397L0.024 0.405L-0.026 0.405L-0.054 0.401L-0.091 0.390L-0.151 0.356L-0.166 0.341L-0.181 0.308L-0.198 0.297L-0.224 0.300L-0.265 0.338L-0.272 0.356L-0.269 0.379L-0.259 0.403L-0.244 0.418L-0.211 0.435L-0.183 0.459L-0.116 0.491L-0.052 0.496L-0.017 0.506L0.039 0.506L0.091 0.494L0.116 0.491L0.138 0.483L0.183 0.457L0.233 0.409L0.265 0.360L0.295 0.304L0.302 0.256L0.312 0.211L0.312 0.131L0.300 0.071L0.297 0.039L0.261 -0.028L0.231 -0.065L0.185 -0.110L0.125 -0.142L0.091 -0.147L0.047 -0.159L-0.009 -0.159L-0.050 -0.149L-0.080 -0.147L-0.110 -0.136L-0.129 -0.138L-0.140 -0.149L-0.147 -0.170L-0.147 -0.209L-0.136 -0.265L-0.136 -0.375L-0.127 -0.397L-0.116 -0.405L-0.103 -0.409L0.252 -0.409L0.265 -0.416L0.276 -0.433L0.280 -0.453L0.278 -0.485L0.265 -0.504L0.250 -0.511Z", "M0.151 -0.509L0.093 -0.513L-0.022 -0.509L-0.052 -0.500L-0.091 -0.474L-0.114 -0.466L-0.131 -0.455L-0.164 -0.420L-0.179 -0.388L-0.228 -0.321L-0.235 -0.306L-0.237 -0.276L-0.241 -0.263L-0.261 -0.233L-0.267 -0.216L-0.269 -0.121L-0.280 -0.078L-0.284 -0.037L-0.302 0.011L-0.302 0.062L-0.284 0.106L-0.280 0.136L-0.269 0.170L-0.267 0.265L-0.259 0.282L-0.239 0.306L-0.231 0.345L-0.207 0.373L-0.185 0.416L-0.144 0.455L-0.082 0.491L-0.056 0.494L0.002 0.506L0.047 0.506L0.084 0.496L0.110 0.494L0.131 0.487L0.170 0.461L0.237 0.394L0.267 0.343L0.300 0.269L0.297 0.071L0.276 0.026L0.272 0.009L0.241 -0.047L0.220 -0.075L0.194 -0.093L0.177 -0.110L0.116 -0.144L0.091 -0.147L0.039 -0.159L0.017 -0.159L-0.017 -0.149L-0.050 -0.144L-0.110 -0.114L-0.134 -0.093L-0.153 -0.082L-0.168 -0.086L-0.175 -0.097L-0.175 -0.119L-0.168 -0.142L-0.166 -0.194L-0.144 -0.246L-0.129 -0.297L-0.093 -0.345L-0.039 -0.394L-0.009 -0.409L0.097 -0.412L0.142 -0.405L0.155 -0.399L0.179 -0.375L0.196 -0.364L0.216 -0.362L0.231 -0.369L0.237 -0.375L0.256 -0.409L0.256 -0.429L0.244 -0.453L0.211 -0.481L0.183 -0.498ZM0.004 -0.058L0.047 -0.058L0.065 -0.054L0.086 -0.043L0.114 -0.019L0.164 0.034L0.192 0.086L0.200 0.121L0.200 0.263L0.194 0.278L0.170 0.302L0.138 0.351L0.112 0.375L0.080 0.394L0.034 0.405L0.004 0.403L-0.047 0.392L-0.086 0.362L-0.131 0.310L-0.142 0.269L-0.164 0.233L-0.168 0.216L-0.168 0.078L-0.159 0.056L-0.136 0.024L-0.110 -0.002L-0.073 -0.026L-0.056 -0.041L-0.032 -0.052Z", "M0.278 -0.502L0.254 -0.506L-0.224 -0.506L-0.248 -0.502L-0.256 -0.498L-0.267 -0.485L-0.267 -0.433L-0.261 -0.418L-0.244 -0.407L0.108 -0.405L0.125 -0.399L0.134 -0.390L0.138 -0.379L0.129 -0.317L0.103 -0.278L0.093 -0.235L0.071 -0.200L0.062 -0.159L0.037 -0.119L0.030 -0.067L0.002 -0.028L-0.006 0.024L-0.030 0.056L-0.039 0.108L-0.065 0.144L-0.071 0.196L-0.080 0.213L-0.097 0.233L-0.101 0.246L-0.106 0.289L-0.134 0.338L-0.136 0.373L-0.140 0.388L-0.166 0.431L-0.168 0.470L-0.164 0.481L-0.151 0.491L-0.127 0.496L-0.084 0.494L-0.062 0.483L-0.039 0.455L-0.032 0.403L-0.004 0.347L0.002 0.293L0.024 0.252L0.037 0.192L0.062 0.151L0.071 0.095L0.095 0.054L0.108 0.004L0.127 -0.026L0.131 -0.039L0.136 -0.071L0.164 -0.121L0.175 -0.168L0.198 -0.207L0.205 -0.244L0.228 -0.284L0.239 -0.325L0.267 -0.381L0.278 -0.420L0.300 -0.463L0.300 -0.478L0.295 -0.489Z", "M-0.052 -0.511L-0.086 -0.502L-0.121 -0.478L-0.157 -0.463L-0.209 -0.409L-0.233 -0.362L-0.248 -0.293L-0.248 -0.263L-0.237 -0.224L-0.235 -0.181L-0.224 -0.159L-0.190 -0.114L-0.142 -0.067L-0.134 -0.052L-0.131 -0.037L-0.136 -0.026L-0.261 0.099L-0.267 0.114L-0.269 0.134L-0.276 0.147L-0.297 0.170L-0.302 0.181L-0.302 0.300L-0.293 0.317L-0.274 0.338L-0.267 0.358L-0.267 0.369L-0.259 0.386L-0.181 0.459L-0.116 0.491L-0.058 0.496L-0.019 0.506L0.047 0.506L0.084 0.496L0.119 0.491L0.188 0.455L0.261 0.381L0.297 0.310L0.300 0.170L0.291 0.142L0.250 0.065L0.185 0.000L0.153 -0.019L0.142 -0.032L0.140 -0.041L0.142 -0.054L0.151 -0.067L0.188 -0.091L0.203 -0.106L0.239 -0.175L0.263 -0.207L0.267 -0.222L0.267 -0.336L0.263 -0.353L0.233 -0.414L0.192 -0.459L0.149 -0.478L0.127 -0.496L0.110 -0.504L0.082 -0.511ZM-0.017 0.013L0.039 0.024L0.086 0.056L0.138 0.106L0.166 0.138L0.196 0.183L0.200 0.211L0.198 0.274L0.175 0.306L0.162 0.343L0.149 0.356L0.125 0.366L0.093 0.388L0.067 0.397L0.022 0.405L-0.013 0.405L-0.080 0.392L-0.093 0.386L-0.125 0.358L-0.164 0.315L-0.179 0.274L-0.179 0.198L-0.172 0.155L-0.166 0.138L-0.142 0.110L-0.125 0.082L-0.108 0.065L-0.086 0.052L-0.052 0.024L-0.032 0.015ZM-0.006 -0.429L0.017 -0.427L0.054 -0.412L0.080 -0.407L0.106 -0.392L0.127 -0.371L0.155 -0.334L0.166 -0.308L0.164 -0.231L0.129 -0.166L0.091 -0.121L0.060 -0.099L0.032 -0.088L0.019 -0.088L0.002 -0.095L-0.022 -0.114L-0.058 -0.131L-0.091 -0.155L-0.103 -0.170L-0.136 -0.231L-0.144 -0.261L-0.144 -0.295L-0.136 -0.338L-0.129 -0.351L-0.086 -0.394L-0.058 -0.405L-0.026 -0.425Z", "M0.067 -0.513L-0.069 -0.513L-0.103 -0.504L-0.140 -0.487L-0.162 -0.470L-0.220 -0.409L-0.235 -0.384L-0.246 -0.353L-0.263 -0.328L-0.272 -0.302L-0.282 -0.231L-0.284 -0.170L-0.269 -0.121L-0.269 -0.075L-0.261 -0.056L-0.241 -0.028L-0.235 0.000L-0.226 0.013L-0.162 0.080L-0.144 0.086L-0.123 0.088L-0.106 0.097L-0.080 0.116L-0.050 0.123L0.013 0.123L0.041 0.119L0.078 0.108L0.121 0.084L0.147 0.058L0.162 0.052L0.172 0.052L0.188 0.058L0.194 0.065L0.200 0.080L0.198 0.106L0.179 0.140L0.170 0.168L0.164 0.246L0.147 0.272L0.125 0.319L0.054 0.386L0.037 0.392L0.009 0.394L-0.019 0.405L-0.078 0.405L-0.138 0.388L-0.188 0.353L-0.209 0.356L-0.222 0.362L-0.239 0.377L-0.259 0.405L-0.259 0.416L-0.254 0.425L-0.213 0.461L-0.164 0.491L-0.123 0.494L-0.078 0.506L-0.019 0.506L0.009 0.496L0.052 0.491L0.121 0.455L0.181 0.399L0.228 0.345L0.239 0.310L0.263 0.276L0.267 0.241L0.278 0.209L0.280 0.175L0.300 0.134L0.300 -0.164L0.278 -0.218L0.267 -0.272L0.265 -0.310L0.239 -0.349L0.235 -0.373L0.228 -0.386L0.196 -0.431L0.175 -0.453L0.149 -0.470L0.121 -0.496L0.082 -0.511ZM-0.060 -0.409L0.041 -0.412L0.058 -0.405L0.093 -0.381L0.110 -0.364L0.155 -0.304L0.166 -0.278L0.166 -0.254L0.170 -0.237L0.192 -0.207L0.198 -0.190L0.198 -0.134L0.166 -0.065L0.125 -0.022L0.084 -0.004L0.062 0.013L0.047 0.019L-0.037 0.022L-0.062 0.017L-0.082 0.009L-0.129 -0.034L-0.168 -0.103L-0.172 -0.140L-0.181 -0.172L-0.181 -0.216L-0.162 -0.306L-0.136 -0.356L-0.123 -0.373L-0.097 -0.394Z"];
 
 // ---------------------------------------------------------------- puzzles
-const L="ABCDEFGHIJ";
+// box names like in a spreadsheet: A to Z, then AA, AB, ...
+const letter=i=>{let s="";for(i++;i>0;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s};
 function dice(seed){let h=2166136261;for(const c of seed){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
   return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const pick=(r,a)=>a[Math.floor(r()*a.length)];
@@ -227,8 +235,8 @@ function makeFormula(r,o){
     e=op===0?plus(e,b):op===1?plus(e,b,1,-1):op===2?plus(b,e,1,-1):times(e,b);if(at.has(j))e={t:"sq",n:e}}
   return e}
 function text(e,inner=false){
-  if(e.t==="in")return L[e.i];
-  if(e.t==="sq")return(e.n.t==="in"?L[e.n.i]:"("+text(e.n)+")")+"²";
+  if(e.t==="in")return letter(e.i);
+  if(e.t==="sq")return(e.n.t==="in"?letter(e.n.i):"("+text(e.n)+")")+"²";
   if(e.t==="mul"){const f=e.f.map(x=>text(x,true)).sort((a,b)=>a.length-b.length||(a<b?-1:1));if(e.k!==1||!f.length)f.unshift(String(e.k));return f.join(" × ")}
   const p=[...e.p].sort((a,b)=>b.s-a.s||text(b.n).length-text(a.n).length||(text(a.n)<text(b.n)?-1:1));let s="";
   if(e.c>0&&p.length&&p[0].s<0)return(inner?"(":"")+e.c+p.map(q=>" − "+text(q.n)).join("")+(inner?")":"");p.forEach((q,i)=>{s+=(i?(q.s>0?" + ":" − "):(q.s>0?"":"−"))+text(q.n)});
@@ -257,8 +265,26 @@ function place(p,r){
   const n=p.o.n,a=Math.ceil(n/2),b=n-a,py=Math.min(110,330/(a-1)),px=Math.min(113,340/b);p.size=Math.min(78,.88*Math.min(py,px));
   p.at=Array.from({length:a},(_,j)=>[192-p.size,594+(j-(a-1)/2)*py-p.size/2]).concat(Array.from({length:b},(_,j)=>[319+(j+.5)*340/b-p.size/2,859]));p.last=false;outputs(p,r)}
 function outputs(p,r){const m=p.o.m,y=Math.min(110,330/(m-1));p.osize=m>3?Math.min(78,.88*y):104;p.out=m>3?Array.from({length:m},(_,k)=>594+(k-(m-1)/2)*y-p.osize/2):(m===3?[0,1,2]:m===2?[0,2]:[Math.floor(r()*3)]).map(s=>375+150*s)}
+// any size: the boxes of an output are split into groups of 2 to 4, each group is a formula like in the game, and the groups are added or subtracted. So the numbers stay readable
+const isHuge=o=>o.n>10||o.m>6;
+const moved=(e,g)=>e.t==="in"?node.in(g[e.i]):e.t==="sq"?{t:"sq",n:moved(e.n,g)}:e.t==="mul"?{...e,f:e.f.map(f=>moved(f,g))}:{...e,p:e.p.map(q=>({s:q.s,n:moved(q.n,g)}))};
+const smallOnes=(e,a)=>{if(e.t==="in")a[e.i]=true;else if(e.t==="mul"&&Math.abs(e.k)===1&&e.f.length===1)smallOnes(e.f[0],a);else if(e.t==="sum")for(const q of e.p)smallOnes(q.n,a);return a};
+function group(r,o,n,cap){
+  for(let go=0;;go++){const q=go<40?{...o,n}:{...o,n,k:0,q:0},e=makeFormula(r,q);let top=0;
+    for(let j=0;j<2**n;j++)top=Math.max(top,Math.abs(value(e,Array.from({length:n},(_,i)=>j>>i&1?9:0))));if(top&&top<=cap||go>60)return e}}
+function hugeFormula(r,o){
+  if(o.n<=10)return group(r,o,o.n,1e7);
+  const all=shuffle(r,[...Array(o.n).keys()]),e={t:"sum",p:[],c:0};
+  for(let a=0;a<o.n;){let g=2+Math.floor(r()*3);if(o.n-a-g<2)g=Math.min(4,o.n-a);if(o.n-a-g===1)g--;const f=moved(group(r,o,g,2500),all.slice(a,a+g)),s=a&&r()<.5?-1:1;a+=g;
+    if(f.t==="sum"){e.c+=s*f.c;for(const q of f.p)e.p.push({s:s*q.s,n:q.n})}else e.p.push({s,n:f})}
+  return e}
+function hugePuzzle(o,seed,r){
+  const seen=new Set(),f=[];for(let k=0;k<o.m;k++){let e,t,go=0;do{e=hugeFormula(r,o);t=text(e)}while(seen.has(t)&&++go<30);seen.add(t);f.push(e)}
+  const any=()=>Array.from({length:o.n},()=>Math.floor(r()*10)),sol=any(),target=f.map(e=>value(e,sol));let start=o.zero?Array(o.n).fill(0):any();
+  while(f.every((e,k)=>value(e,start)===target[k])){const i=Math.floor(r()*o.n);start[i]=(start[i]+1)%10}
+  return{o,seed,f,sol,start,target,all:[sol],part:true,huge:true,small:f.map(e=>smallOnes(e,Array(o.n).fill(false))),order:shuffle(r,sol.map((_,i)=>i))}}
 function makePuzzle(o,seed){
-  const r=dice(JSON.stringify([o.n,o.m,o.k,o.c,o.q,o.w])+seed);let best=null;
+  const r=dice(JSON.stringify([o.n,o.m,o.k,o.c,o.q,o.w])+seed);let best=null;if(isHuge(o))return hugePuzzle(o,seed,r);
   // a fixed number of tries, not a time: the same code must give the same puzzle on every computer
   for(let go=0;go<(o.n===6?10:o.n===5?60:400)||!best;go++){
     const f=Array.from({length:o.m},()=>makeFormula(r,o));if(new Set(f.map(e=>text(e))).size<o.m&&go<3000)continue;
@@ -278,15 +304,18 @@ function makePuzzle(o,seed){
     if(o.w===0||o.w===1&&all.length===1||o.w===2&&all.length>=10)return p}
   return best}
 const newSeed=()=>Array.from({length:6},()=>"23456789ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.floor(Math.random()*32)]).join("");
-const codeOf=(o,s)=>`${o.n.toString(36)}${o.m}${o.k}${o.c.toString(36)}${o.q}${o.w}${o.zero?1:0}-${s}`.toUpperCase();
-function fromCode(c){const m=/^([2-9A])([1-6])([01249])([1-9A-K])([0129])([012])([01])-([2-9A-Z]{4,10})$/.exec(c.trim().toUpperCase());
+const codeOf=(o,s)=>(isHuge(o)?`${o.n}X${o.m}-${o.k}${o.c.toString(36)}${o.q}${o.w}${o.zero?1:0}-${s}`:`${o.n.toString(36)}${o.m}${o.k}${o.c.toString(36)}${o.q}${o.w}${o.zero?1:0}-${s}`).toUpperCase();
+function fromCode(c){const h=/^(\d{1,9})X(\d{1,9})-([01249])([1-9A-K])([0129])([012])([01])-([2-9A-Z]{4,10})$/.exec(c.trim().toUpperCase());
+  if(h&&+h[1]>1&&+h[2]>0)return{o:{n:+h[1],m:+h[2],k:+h[3],c:parseInt(h[4],36),q:+h[5],w:+h[6],zero:h[7]==="1"},seed:h[8]};
+  const m=/^([2-9A])([1-6])([01249])([1-9A-K])([0129])([012])([01])-([2-9A-Z]{4,10})$/.exec(c.trim().toUpperCase());
   return m&&{o:{n:parseInt(m[1],36),m:+m[2],k:+m[3],c:parseInt(m[4],36),q:+m[5],w:+m[6],zero:m[7]==="1"},seed:m[8]}}
 const steps=(a,b)=>{const d=(b-a+10)%10;return d<=5?d:d-10};
-function nearest(p,x,locked){let best=null;for(const j of p.all){const s=digits(j,x.length);if([...locked].some(i=>s[i]!==x[i]))continue;const c=s.reduce((v,d,i)=>v+Math.abs(steps(x[i],d)),0);if(!best||c<best.c)best={c,s}}return best}
+function nearest(p,x,locked){let best=null;for(const j of p.all){const s=Array.isArray(j)?j:digits(j,x.length);if([...locked].some(i=>s[i]!==x[i]))continue;const c=s.reduce((v,d,i)=>v+Math.abs(steps(x[i],d)),0);if(!best||c<best.c)best={c,s}}return best}
 
 // ---------------------------------------------------------------- state
 const $=id=>document.getElementById(id), store={get(){try{return JSON.parse(localStorage.getItem("isle-hack-lab"))||{}}catch{return{}}},set(v){try{localStorage.setItem("isle-hack-lab",JSON.stringify(v))}catch{}}};
 const saved=store.get(), S=Object.assign({mode:"play",level:3,n:4,m:2,k:9,c:9,q:9,w:0,zero:false,free:true,speed:1,tags:true,wire:true,red:false,tips:true,list:true,tanks:2,cap:1000,rate:9.4,live:66,intro:true,sound:true,vol:70,amb:true,done:[]},saved);
+let shown=0;   // big puzzles: the output that the notes and the list of clicks are about
 let P,x,locked,hist,t0,clicks,hints,over,wait,freeN,nextFree,marks,demo=0,helped,ready=true,dead=false,O=[],tank=0,spent=0,hp=100,safe=0,sleepy=0,warned=0,away=false,busy=0,swaps=0;   // O: oxygen in every tank, tank: the one in use, spent: seconds already counted, safe and sleepy: how often the two messages came, away: console put away, busy: when it is open
 const full=()=>S.mode==="play"||S.mode==="gas", lasts=()=>S.tanks*S.cap/S.rate, min=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 const save=()=>store.set(S);
@@ -295,7 +324,10 @@ function options(){
   if(S.mode==="sort")return{n:S.level?LEVEL[S.level].n:S.n,m:S.level?LEVEL[S.level].m:S.m,k:S.level?9:S.k,c:S.level?9:S.c,q:S.level?9:S.q,w:0,zero:true};
   return S.level?{...LEVEL[S.level],k:9,c:9,q:9,w:0,zero:S.zero}:{n:S.n,m:S.m,k:S.k,c:S.c,q:S.q,w:S.w,zero:S.zero}}
 const outs=v=>P.f.map(e=>value(e,v)), solved=()=>outs(x).every((v,k)=>v===P.target[k]);
-function begin(o,seed){P=makePuzzle(o,seed);reset()}
+function begin(o,seed){P=makePuzzle(o,seed);shown=0;$("which").hidden=!P.huge;$("shown").replaceChildren(...(P.huge?P.f.map((_,k)=>new Option(name(k),k)):[]));$("stage").classList.toggle("huge",!!P.huge);$("stage").scrollTop=0;shape();reset()}
+// there is no limit, only the computer has one: ask before a size that can freeze the page
+const heavy=(n,m)=>n*m>150000||n+m>2500, sizeOk=(n,m)=>!heavy(n,m)||confirm(`${n.toLocaleString("en")} boxes and ${m.toLocaleString("en")} outputs: this can take long or freeze this page. Try it anyway?`);
+function done(){$("stage").classList.add("done");if(P.huge)$("result").scrollIntoView({block:"nearest"})}
 function reset(){
   clearInterval(demo);demo=0;gasOff();x=[...P.start];locked=new Set();hist=[{x:[...x],o:outs(x)}];clicks=0;hints=[];helped=false;over=false;dead=false;ready=S.mode!=="gas";O=Array(S.tanks).fill(S.cap);tank=spent=safe=sleepy=warned=busy=swaps=0;hp=100;away=false;freeN=0;t0=performance.now();
   wait=S.free&&full()&&P.o.n>2?[60,80,100]:[];nextFree=wait.length?wait[0]:null;marks=P.f.map(()=>Array(P.o.n).fill(""));
@@ -309,14 +341,14 @@ function switchTank(){
   tank=nextTank();swaps++;warned=busy=0;x=random();locked=new Set();hist=[{x:[...x],o:outs(x)}];wait=[];nextFree=null;away=true;touch("tank");
   if(!S.intro){openConsole();return}
   const r=$("result");r.innerHTML='<h2>New tank is on</h2><p>The console was put away for it. The oxygen keeps running.</p><div class="btns"><button class="main" id="r-open">Open the hack</button></div>';
-  r.hidden=false;$("stage").classList.add("done");$("console").classList.add("wait");numbers();refresh();$("r-open").onclick=openConsole;$("r-open").focus()}
+  r.hidden=false;done();$("console").classList.add("wait");numbers();refresh();$("r-open").onclick=openConsole;$("r-open").focus()}
 // the console connects for 2 seconds, then puts itself together for 3, as in the recording
 function openConsole(){
   $("result").hidden=true;$("stage").classList.remove("done");$("console").classList.remove("wait");away=false;draw();hear("link");
   if(!S.intro){opened();return}
   busy=performance.now()+5200;const show=(e,at)=>e.animate([{opacity:0},{opacity:1}],{delay:at*1000,duration:180,fill:"backwards"});
   for(const e of $("console").children)if(e.dataset.at)show(e,+e.dataset.at);
-  const g=svg("g",{},svg("rect",{x:8,y:8,width:1830,height:1024,fill:"#1a1a1a"}),svg("text",{x:923,y:540,"font-size":78,"text-anchor":"middle",textLength:900,lengthAdjust:"spacingAndGlyphs"},"Connecting to target..."));
+  const g=svg("g",{},svg("rect",{x:8,y:8,width:(P.huge?P.sheet.W:1846)-16,height:(P.huge?P.sheet.H:1040)-16,fill:"#1a1a1a"}),svg("text",{x:(P.huge?P.sheet.W:1846)/2,y:P.huge?300:540,"font-size":78,"text-anchor":"middle",textLength:P.huge?800:900,lengthAdjust:"spacingAndGlyphs"},"Connecting to target..."));
   $("console").append(g);g.animate([{opacity:1},{opacity:0}],{delay:1900,duration:200,fill:"forwards"}).onfinish=()=>g.remove();refresh()}
 function opened(){busy=0;if(!ready){ready=true;t0=performance.now();touch("gasin")}wait=S.free&&P.o.n>2?[60,80,100]:[];nextFree=wait.length?(performance.now()-t0)/1000+wait[0]:null;refresh()}
 const BREATH=5;                                                           // the game counts in steps: 5 oxygen, or a bit of health, about every 0.53 s
@@ -324,7 +356,7 @@ function breathe(){
   if(over||!ready)return;const t=(performance.now()-t0)/1000,step=BREATH/S.rate;
   while(spent+step<=t){spent+=step;if(O[tank]>0){O[tank]=Math.max(0,O[tank]-BREATH);safe++;if(!O[tank])touch("off")}else{hp-=100*step/S.live;sleepy++;if(hp<=.01){hp=0;die();return}}}}
 // the gas door: nothing runs before the hack is opened
-function door(){const r=$("result");r.innerHTML=`<h2>Security door</h2><p>The gas starts when you open the hack. You have ${S.tanks} full tank${S.tanks>1?"s":""} with ${count(S.cap)} oxygen${S.tanks>1?" each":""}, enough for ${min(S.cap/S.rate)}${S.tanks>1?" each":""}. At 0 you lose health and die after about ${S.live} seconds.${S.tanks>1?" Switch tanks yourself, at any time. The console has to be put away for it, and then all boxes show new random digits: remember yours.":""}${S.free?"":" Value bypasses are off."}</p><div class="btns"><button class="main" id="r-go">Open the hack</button></div>`;r.hidden=false;$("stage").classList.add("done");$("r-go").onclick=enter}
+function door(){const r=$("result");r.innerHTML=`<h2>Security door</h2><p>The gas starts when you open the hack. You have ${S.tanks} full tank${S.tanks>1?"s":""} with ${count(S.cap)} oxygen${S.tanks>1?" each":""}, enough for ${min(S.cap/S.rate)}${S.tanks>1?" each":""}. At 0 you lose health and die after about ${S.live} seconds.${S.tanks>1?" Switch tanks yourself, at any time. The console has to be put away for it, and then all boxes show new random digits: remember yours.":""}${S.free?"":" Value bypasses are off."}</p><div class="btns"><button class="main" id="r-go">Open the hack</button></div>`;r.hidden=false;done();$("r-go").onclick=enter}
 function enter(){if(S.mode==="gas"){openConsole();return}ready=true;t0=performance.now();$("result").hidden=true;$("stage").classList.remove("done");$("console").classList.remove("wait");refresh()}
 function die(){
   over=true;dead=true;away=false;busy=0;$("console").classList.remove("wait");clearInterval(demo);demo=0;gasOff();hear("down");if(!helped){S.done.push({m:"gas",l:S.level,s:Math.round(spent*10)/10,c:clicks,h:hints.length,f:freeN,dead:1});S.done=S.done.slice(-1000);save()}
@@ -337,9 +369,11 @@ function finish(){
   over=true;clearInterval(demo);demo=0;gasOff();hear("unlock",{at:.095});touch(S.mode==="gas"?"door":"crate",{at:.45});const sec=(performance.now()-t0)/1000;
   if(!helped){S.done.push({m:S.mode,l:S.level,s:Math.round(sec*10)/10,c:clicks,h:hints.length,f:freeN});S.done=S.done.slice(-1000);save()}
   const way=nearest({...P},P.start2,S.mode==="end"?locked:new Set());
-  card(helped?"Solved for you":"Hacked!",`<p>${time(sec)}, ${clicks} click${clicks===1?"":"s"}${hints.length?`, ${hints.length} hint${hints.length>1?"s":""}`:""}${freeN?`, ${freeN} free digit${freeN>1?"s":""}`:""}.${S.mode==="gas"?` ${count(sum())} oxygen${hp<100?` and ${Math.ceil(hp)}% health`:""} left.`:""} The shortest way from the start was ${way?way.c:"?"} clicks. ${P.part?"There may be other solutions.":P.all.length===1?"This was the only solution.":`This puzzle has ${P.all.length.toLocaleString("en")} solutions.`}</p>`);refresh()}
-function card(head,html){const r=$("result");r.innerHTML=`<h2>${head}</h2>${html}${dead?"<details><summary>Show the formulas</summary>":"<div>"}${P.f.map((e,k)=>`<div class="formula">${name(k)} = ${text(e)}</div>`).join("")}${dead?"</details>":"</div>"}<div class="btns"><button class="main" id="r-new">${S.mode==="gas"?"Next door":"Next puzzle"}</button><button id="r-again">Same puzzle again</button></div>`;
-  r.hidden=false;$("stage").classList.add("done");const go=f=>()=>{f();if(!ready)enter()};$("r-new").onclick=go(fresh);$("r-again").onclick=go(reset)}
+  card(helped?"Solved for you":hist[hist.length-1].free?"Solved by the value bypasses":"Hacked!",`<p>${time(sec)}, ${clicks} click${clicks===1?"":"s"}${hints.length?`, ${hints.length} hint${hints.length>1?"s":""}`:""}${freeN?`, ${freeN} free digit${freeN>1?"s":""}`:""}.${S.mode==="gas"?` ${count(sum())} oxygen${hp<100?` and ${Math.ceil(hp)}% health`:""} left.`:""} The shortest way from the start was ${way?way.c:"?"} clicks. ${P.part?"There may be other solutions.":P.all.length===1?"This was the only solution.":`This puzzle has ${P.all.length.toLocaleString("en")} solutions.`}</p>`);refresh()}
+const formulas=()=>P.f.map((e,k)=>`<div class="formula">${name(k)} = ${text(e)}</div>`).join("");
+function card(head,html){const r=$("result");r.innerHTML=`<h2>${head}</h2>${html}${dead||P.huge?"<details><summary>Show the formulas</summary>":"<div>"}${P.huge?"":formulas()}${dead||P.huge?"</details>":"</div>"}<div class="btns"><button class="main" id="r-new">${S.mode==="gas"?"Next door":"Next puzzle"}</button><button id="r-again">Same puzzle again</button></div>`;
+  if(P.huge){const d=r.querySelector("details");d.ontoggle=()=>{d.ontoggle=null;d.insertAdjacentHTML("beforeend",formulas())}}
+  r.hidden=false;done();const go=f=>()=>{f();if(!ready)enter()};$("r-new").onclick=go(fresh);$("r-again").onclick=go(reset)}
 const fresh=()=>begin(options(),newSeed()), time=s=>s<60?s.toFixed(1)+" s":Math.floor(s/60)+" min "+Math.round(s%60)+" s", name=k=>P.o.m===1?"Output":P.o.m===2?["Top","Bottom"][k]:P.o.m===3?["Top","Middle","Bottom"][k]:"Output "+(k+1);
 
 // ---------------------------------------------------------------- sound
@@ -380,46 +414,68 @@ document.addEventListener("visibilitychange",()=>{if(A.ctx)document.hidden?A.ctx
 
 // ---------------------------------------------------------------- the console
 const svg=(t,a={},...c)=>{const e=document.createElementNS("http://www.w3.org/2000/svg",t);for(const k in a)e.setAttribute(k,a[k]);e.append(...c);return e};
-function number(g,s,cx,cy,size=104){g.replaceChildren();const step=Math.min(48,103/s.length)*size/104,h=step/.8;[...s].forEach((c,j)=>{const mx=cx+(j-(s.length-1)/2)*step,tr=`translate(${mx.toFixed(2)} ${cy}) scale(${h.toFixed(3)})`;
+function number(g,s,cx,cy,size=104){if(g.shows===s)return;g.shows=s;g.replaceChildren();const step=Math.min(48,103/s.length)*size/104,h=step/.8;[...s].forEach((c,j)=>{const mx=cx+(j-(s.length-1)/2)*step,tr=`translate(${mx.toFixed(2)} ${cy}) scale(${h.toFixed(3)})`;
   g.append(c==="-"?svg("rect",{x:-.3,y:-.05,width:.6,height:.1,transform:tr,fill:"#55ff00"}):svg("path",{d:DIGITS[+c],transform:tr,fill:"#55ff00","fill-rule":"evenodd"}))})}
 let el={};
 const phone=matchMedia("(max-width:700px)");
-function shape(){$("console").setAttribute("viewBox",phone.matches?"26 352 1086 672":"0 0 1846 1040");$("stage").style.setProperty("--shape",phone.matches?"1086/672":"1846/1040")}
-phone.addEventListener("change",shape);shape();
+// big puzzles: a list of boxes on the left and of outputs on the right (on a phone: below), as wide as the console and as long as needed
+function sheet(){const n=P.o.n,m=P.o.m,small=phone.matches;let best=null;
+  for(const[a,b]of small?[[8,2]]:[[4,3],[8,2],[12,1]]){const h=[Math.ceil(n/a)*140,Math.ceil(m/b)*112],t=small?h[0]+h[1]+110:Math.max(...h);if(!best||t<best.t)best={a,b,h,t}}
+  const top=small?70:430,W=small?920:1846;return{...best,W,H:top+best.t+50,top,left:40,right:small?40:40+best.a*105+56,outTop:small?top+best.h[0]+110:top}}
+function shape(){if(P&&P.huge){const g=P.sheet=sheet();$("console").setAttribute("viewBox",`0 0 ${g.W} ${g.H}`);return}$("console").setAttribute("viewBox",phone.matches?"26 352 1086 672":"0 0 1846 1040");$("stage").style.setProperty("--shape",phone.matches?"1086/672":"1846/1040")}
+phone.addEventListener("change",()=>{shape();draw()});shape();
 function draw(){
-  const c=$("console");c.replaceChildren();el={in:[],out:[],line:[]};const T=(x,y,s,size,a={})=>svg("text",{x,y,"font-size":size,...a},s);
-  c.append(svg("rect",{x:4,y:4,width:1838,height:1032,fill:"#000",stroke:"#2b2f2d","stroke-width":8}));
-  if(S.mode==="gas"){el.gas=svg("rect",{x:8,y:8,width:1830,height:1024,fill:"url(#gas)",opacity:0});c.append(svg("defs",{},svg("linearGradient",{id:"gas",x1:0,y1:1,x2:0,y2:0},svg("stop",{offset:0,"stop-color":"#4f9e2c","stop-opacity":.75}),svg("stop",{offset:1,"stop-color":"#4f9e2c","stop-opacity":.12}))),el.gas)}
-  c.append(svg("rect",{"data-at":2.1,x:200,y:100,width:614,height:138,fill:"#161816",stroke:"#55ff00","stroke-width":4}),T(507,190,"Unknown Sequence",70,{"data-at":2.1,"text-anchor":"middle",textLength:596,lengthAdjust:"spacingAndGlyphs"}));
-  ["Left/Right click","white boxes to","change the numbers.","Match the green box","pairs on the right","to unlock."].forEach((s,i)=>c.append(T(1175,102+69*i,s,66,{"data-at":4.9,textLength:33*s.length,lengthAdjust:"spacingAndGlyphs"})));
-  el.big=[0,1,2,3].map(i=>T(1175,585+100*i,"",96,{"data-at":5.1}));c.append(...el.big);
-  const mid={x:319,y:424,w:340},z=P.size,oz=P.osize,q=z/104,half=z/2,di=.35*Math.min(1,4/P.o.n),dk=.3*Math.min(1,2/P.o.m);
-  P.at.forEach(([bx,by],i)=>{const left=i<P.at.findIndex(a=>a[1]===859)||P.at.every(a=>a[1]!==859);
-    c.append(left?svg("rect",{"data-at":2.8+di*i,x:bx+z,y:by+half+q,width:mid.x-bx-z,height:5,fill:"#fff"}):svg("rect",{"data-at":2.8+di*i,x:bx+59*q,y:mid.y+mid.w,width:8,height:by-mid.y-mid.w,fill:"#fff"}))});
-  P.out.forEach((y,k)=>c.append(svg("rect",{"data-at":4.1+dk*k,x:mid.x+mid.w,y:y+oz/2+3,width:754-mid.x-mid.w,height:5,fill:"#fff"})));
-  c.append(svg("rect",{"data-at":2.5,x:mid.x,y:mid.y,width:mid.w,height:mid.w,fill:"#000",stroke:"#0be000","stroke-width":4}));
-  el.junk=[0,1,2].map(i=>T(342,582+20*i,"",19,{"data-at":2.6,textLength:290}));c.append(...el.junk);
-  P.at.forEach(([bx,by],i)=>{
-    const g=svg("g",{"data-at":2.8+di*i,class:"box",tabindex:0,role:"spinbutton","aria-label":"Box "+L[i],"aria-valuemin":0,"aria-valuemax":9}),fill=svg("rect",{x:bx-2,y:by-2,width:z+4,height:z+4,fill:"#181818",stroke:"#fff","stroke-width":4}),num=svg("g",{});
+  const c=$("console"),G=P.huge?P.sheet:{W:1846,H:1040};c.replaceChildren();el={in:[],out:[],line:[],at:[]};const T=(x,y,s,size,a={})=>svg("text",{x,y,"font-size":size,...a},s);
+  c.append(svg("rect",{x:4,y:4,width:G.W-8,height:G.H-8,fill:"#000",stroke:"#2b2f2d","stroke-width":8}));
+  if(S.mode==="gas"){el.gas=svg("rect",{x:8,y:8,width:G.W-16,height:G.H-16,fill:"url(#gas)",opacity:0});c.append(svg("defs",{},svg("linearGradient",{id:"gas",x1:0,y1:1,x2:0,y2:0},svg("stop",{offset:0,"stop-color":"#4f9e2c","stop-opacity":.75}),svg("stop",{offset:1,"stop-color":"#4f9e2c","stop-opacity":.12}))),el.gas)}
+  if(P.huge)P.size=78,P.osize=92;
+  const z=P.size,oz=P.osize,q=z/104,half=z/2,di=.35*Math.min(1,4/P.o.n),dk=.3*Math.min(1,2/P.o.m);
+  const box=(i,bx,by,below)=>{
+    const g=svg("g",{"data-at":2.8+di*i,class:"box",tabindex:0,role:"spinbutton","aria-label":"Box "+letter(i),"aria-valuemin":0,"aria-valuemax":9}),fill=svg("rect",{x:bx-2,y:by-2,width:z+4,height:z+4,fill:"#181818",stroke:"#fff","stroke-width":4}),num=svg("g",{});
     g.append(svg("rect",{class:"ring",x:bx-12*q,y:by-12*q,width:z+24*q,height:z+24*q}),fill,num);
-    if(S.tags)g.append(by===859?T(bx+half-9,by+z+44,L[i],34,{class:"tag"}):T(bx-46,by+half+12,L[i],34,{class:"tag"}));
-    if(S.wire&&P.last&&i===P.at.length-1)g.append(svg("rect",{x:bx+59,y:by-6,width:8,height:41,fill:"#fff"}));
+    if(S.tags)g.append(below?T(bx+half-9,by+z+44,letter(i),34,{class:"tag"}):T(bx-46,by+half+12,letter(i),34,{class:"tag"}));
+    if(S.wire&&!P.huge&&P.last&&i===P.at.length-1)g.append(svg("rect",{x:bx+59,y:by-6,width:8,height:41,fill:"#fff"}));
     let hold=0,long=false;
     g.addEventListener("pointerdown",e=>{if(demo)return;if(e.pointerType==="touch"){long=false;hold=setTimeout(()=>{long=true;change(i,-1)},380);return}if(e.button===0||e.button===2){e.preventDefault();change(i,e.button||e.ctrlKey?-1:1)}});
     g.addEventListener("pointerup",e=>{if(e.pointerType==="touch"){clearTimeout(hold);if(!long&&!demo)change(i,1)}});g.addEventListener("pointercancel",()=>clearTimeout(hold));
     g.addEventListener("keydown",e=>{const d={ArrowUp:1,ArrowRight:1," ":1,Enter:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(d&&!demo){e.preventDefault();change(i,d)}});
-    c.append(g);el.in.push({g,fill,num,bx,by})});
-  P.out.forEach((y,k)=>{const line=svg("rect",{"data-at":4.5+dk*k,x:754+oz,y:y+oz/2-5,width:235-oz,height:10});c.append(line);el.line.push(line);
-    const pair=[754,989].map((bx,j)=>{const at=4.1+dk*k+.4*j,num=svg("g",{"data-at":at});c.append(svg("rect",{"data-at":at,x:bx-2,y:y-2,width:oz+4,height:oz+4,fill:"#181818",stroke:"#55ff00","stroke-width":4}),num);return num});
-    number(pair[1],String(P.target[k]),989+oz/2,y+oz/2+2,oz);el.out.push(pair[0])});
-  if(S.red){const d=svg("defs",{},svg("radialGradient",{id:"red",r:".75"},svg("stop",{offset:.3,"stop-color":"#f00","stop-opacity":0}),svg("stop",{offset:1,"stop-color":"#f00","stop-opacity":.42})));el.red=svg("rect",{x:0,y:0,width:1846,height:1040,fill:"url(#red)","pointer-events":"none",class:"flash",display:"none"});c.append(d,el.red)}
+    c.append(g);el.in.push({g,fill,num,bx,by})};
+  const pairOf=(k,x1,x2,y)=>{const line=svg("rect",{"data-at":4.5+dk*k,x:x1+oz,y:y+oz/2-5,width:x2-x1-oz,height:10});c.append(line);el.line.push(line);
+    const pair=[x1,x2].map((bx,j)=>{const at=4.1+dk*k+.4*j,num=svg("g",{"data-at":at});c.append(svg("rect",{"data-at":at,x:bx-2,y:y-2,width:oz+4,height:oz+4,fill:"#181818",stroke:"#55ff00","stroke-width":4}),num);return num});
+    number(pair[1],String(P.target[k]),x2+oz/2,y+oz/2+2,oz);el.out.push(pair[0]);el.at.push([x1+oz/2,y+oz/2+2])};
+  if(P.huge)drawSheet(c,G,T,box,pairOf,di,dk);
+  else{
+    c.append(svg("rect",{"data-at":2.1,x:200,y:100,width:614,height:138,fill:"#161816",stroke:"#55ff00","stroke-width":4}),T(507,190,"Unknown Sequence",70,{"data-at":2.1,"text-anchor":"middle",textLength:596,lengthAdjust:"spacingAndGlyphs"}));
+    ["Left/Right click","white boxes to","change the numbers.","Match the green box","pairs on the right","to unlock."].forEach((s,i)=>c.append(T(1175,102+69*i,s,66,{"data-at":4.9,textLength:33*s.length,lengthAdjust:"spacingAndGlyphs"})));
+    el.big=[0,1,2,3].map(i=>T(1175,585+100*i,"",96,{"data-at":5.1}));c.append(...el.big);
+    const mid={x:319,y:424,w:340};
+    P.at.forEach(([bx,by],i)=>{const left=i<P.at.findIndex(a=>a[1]===859)||P.at.every(a=>a[1]!==859);
+      c.append(left?svg("rect",{"data-at":2.8+di*i,x:bx+z,y:by+half+q,width:mid.x-bx-z,height:5,fill:"#fff"}):svg("rect",{"data-at":2.8+di*i,x:bx+59*q,y:mid.y+mid.w,width:8,height:by-mid.y-mid.w,fill:"#fff"}))});
+    P.out.forEach((y,k)=>c.append(svg("rect",{"data-at":4.1+dk*k,x:mid.x+mid.w,y:y+oz/2+3,width:754-mid.x-mid.w,height:5,fill:"#fff"})));
+    c.append(svg("rect",{"data-at":2.5,x:mid.x,y:mid.y,width:mid.w,height:mid.w,fill:"#000",stroke:"#0be000","stroke-width":4}));
+    el.junk=[0,1,2].map(i=>T(342,582+20*i,"",19,{"data-at":2.6,textLength:290}));c.append(...el.junk);
+    P.at.forEach(([bx,by],i)=>box(i,bx,by,by===859));P.out.forEach((y,k)=>pairOf(k,754,989,y))}
+  if(S.red){const d=svg("defs",{},svg("radialGradient",{id:"red",r:".75"},svg("stop",{offset:.3,"stop-color":"#f00","stop-opacity":0}),svg("stop",{offset:1,"stop-color":"#f00","stop-opacity":.42})));el.red=svg("rect",{x:0,y:0,width:G.W,height:G.H,fill:"url(#red)","pointer-events":"none",class:"flash",display:"none"});c.append(d,el.red)}
   junk();numbers()}
+function drawSheet(c,G,T,box,pairOf,di,dk){
+  const small=phone.matches,R=(x,y,w,h,a)=>svg("rect",{x,y,width:w,height:h,...a}),wire={fill:"#fff","data-at":2.6},frame={fill:"none",stroke:"#0be000","stroke-width":3,"data-at":2.5};
+  const wl=G.a*105+16,wr=G.b*420+16,xl=G.left-8,xr=G.right-8,row=o=>o.toLocaleString("en");el.big=[];el.junk=[];
+  if(!small){
+    c.append(R(40,50,560,120,{fill:"#161816",stroke:"#55ff00","stroke-width":4,"data-at":2.1}),T(320,132,"Unknown Sequence",62,{"data-at":2.1,"text-anchor":"middle",textLength:530,lengthAdjust:"spacingAndGlyphs"}));
+    ["Left/Right click white","boxes to change the","numbers. Match the pairs."].forEach((s,i)=>c.append(T(40,228+46*i,s,40,{"data-at":4.9})));
+    c.append(R(xl+wl/2,345,923-xl-wl/2,5,wire),R(xl+wl/2,345,5,G.top-393,wire),R(923,345,xr+wr/2-923,5,wire),R(xr+wr/2-5,345,5,G.outTop-393,wire));
+    c.append(R(753,50,340,250,{fill:"#000",stroke:"#0be000","stroke-width":4,"data-at":2.5}),R(921,302,5,46,wire));
+    el.junk=[0,1,2].map(i=>T(776,155+20*i,"",19,{"data-at":2.6,textLength:290}));c.append(...el.junk);
+    el.big=[0,1,2,3].map(i=>T(1190,102+66*i,"",64,{"data-at":5.1}));c.append(...el.big)}
+  c.append(R(xl,G.top-48,wl,G.h[0]+64,frame),R(xr,G.outTop-48,wr,G.h[1]+64,frame),T(xl+14,G.top-14,`${row(P.o.n)} inputs`,30,{"data-at":2.5}),T(xr+14,G.outTop-14,`${row(P.o.m)} output${P.o.m>1?"s":""}`,30,{"data-at":2.5}));
+  for(let i=0;i<P.o.n;i++)box(i,G.left+13+105*(i%G.a),G.top+Math.floor(i/G.a)*140,true);
+  for(let k=0;k<P.o.m;k++){const bx=G.right+420*(k%G.b),y=G.outTop+4+Math.floor(k/G.b)*112;c.append(T(bx+72,y+58,String(k+1),34,{class:"tag","text-anchor":"end","data-at":4.1+dk*k}));pairOf(k,bx+90,bx+300,y)}}
 function numbers(){const o=outs(x);el.in.forEach((b,i)=>{number(b.num,String(x[i]),b.bx+P.size/2,b.by+P.size/2+2,P.size);b.fill.setAttribute("fill",locked.has(i)?"#005c08":"#181818");b.g.setAttribute("aria-valuenow",x[i]);locked.has(i)?b.g.setAttribute("aria-disabled","true"):b.g.removeAttribute("aria-disabled")});
-  P.out.forEach((y,k)=>{number(el.out[k],String(o[k]),754+P.osize/2,y+P.osize/2+2,P.osize);el.line[k].setAttribute("fill",o[k]===P.target[k]?"#0f0":"#f00")})}
+  o.forEach((_,k)=>{number(el.out[k],String(o[k]),...el.at[k],P.osize);el.line[k].setAttribute("fill",o[k]===P.target[k]?"#0f0":"#f00")})}
 function junk(){const a="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz[]{}^_|~";for(const e of el.junk)e.textContent=Array.from({length:29},()=>a[Math.floor(Math.random()*a.length)]).join("")}
 
 // ---------------------------------------------------------------- the coach: only uses what the player can see
-const B=i=>`<b>${L[i]}</b>`, list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+const B=i=>`<b>${letter(i)}</b>`, list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
 function coach(){
   const n=P.o.n,open=[...Array(n).keys()].filter(i=>!locked.has(i)),h=hist[hist.length-1],o=h.o;
   if(!ready&&busy)return"The console is connecting. The gas starts when the puzzle is complete.";
@@ -455,6 +511,7 @@ function general(o){
 function giveHint(){
   if(over||demo||shut())return;const n=P.o.n,open=[...Array(n).keys()].filter(i=>!locked.has(i)),near=nearest(P,x,locked),k=hints.length;
   if(S.mode==="sort"){const i=k%n;hints.push(`${B(i)} is ${P.f.map((_,q)=>(P.small[q][i]?'<span class="small">small</span>':'<span class="big">BIG</span>')+(P.o.m>1?" for "+name(q).toLowerCase():"")).join(", ")}.`)}
+  else if(P.huge){const h=`<span class="formula">${name(shown)} = ${text(P.f[shown])}</span>`,i=near?open.find(i=>near.s[i]!==x[i]):undefined;hints.push(!hints.includes(h)?h:i===undefined?"Everything is right.":`Set ${B(i)} to <b>${near.s[i]}</b>.`)}
   else if(k===0)hints.push(P.f.map((_,q)=>{const s=open.filter(i=>P.small[q][i]).map(B),b=open.filter(i=>!P.small[q][i]).map(B);return`${name(q)}: ${b.length?`<span class="big">BIG</span> ${list(b)}`:"no BIG boxes"}${s.length?`, <span class="small">small</span> ${list(s)}`:""}.`}).join(" "));
   else if(k===1&&near){const ok=open.filter(i=>near.s[i]===x[i]).map(B);hints.push(ok.length?`For the nearest solution ${list(ok)} ${ok.length>1?"are":"is"} already right.`:"Every open box has to change for the nearest solution.")}
   else if(k-2<P.f.length)hints.push(`<span class="formula">${name(k-2)} = ${text(P.f[k-2])}</span>`);
@@ -463,15 +520,19 @@ function giveHint(){
   refresh();tab("coach")}
 function play(){
   if(over||shut())return;if(demo){clearInterval(demo);demo=0;refresh();return}const near=nearest(P,x,locked);if(!near)return;helped=true;
-  demo=setInterval(()=>{const i=x.findIndex((v,j)=>v!==near.s[j]);if(i<0||over){clearInterval(demo);demo=0;if(S.mode==="sort")checkNotes();return}change(i,Math.sign(steps(x[i],near.s[i])))},230);refresh()}
+  const every=Math.max(50,Math.min(230,15000/near.c)),many=Math.ceil(near.c*every/20000);   // big puzzles: faster, so that it takes about 20 seconds at most
+  demo=setInterval(()=>{for(let g=0;g<many&&demo;g++){const i=x.findIndex((v,j)=>v!==near.s[j]);if(i<0||over){clearInterval(demo);demo=0;if(S.mode==="sort")checkNotes();return}change(i,Math.sign(steps(x[i],near.s[i])))}},every);refresh()}
 
 // ---------------------------------------------------------------- side panel
 function refresh(){
   $("tip").innerHTML=S.tips||S.mode==="sort"?coach():'<span class="note">Live tips are off (Settings).</span>';
   $("hintbox").innerHTML=hints.length?`<h2>Hints</h2><ol class="hints">${hints.map(h=>`<li>${h}</li>`).join("")}</ol>`:"";
-  $("notes").innerHTML=`<tr><th></th>${x.map((_,i)=>`<th>${L[i]}</th>`).join("")}</tr>`+marks.map((r,k)=>`<tr><th>${name(k).replace("Output ","Out ")}</th>${r.map((m,i)=>`<td class="${m.cls||""}"><button data-k="${k}" data-i="${i}" aria-label="${name(k)}, box ${L[i]}: ${m.v||m||"not known"}"><span class="${(m.v||m)==="BIG"?"big":(m.v||m)==="small"?"small":"note"}">${m.v||m||"?"}</span></button></td>`).join("")}</tr>`).join("");
+  const cell=(m,k,i)=>`<td class="${m.cls||""}"><button data-k="${k}" data-i="${i}" aria-label="${name(k)}, box ${letter(i)}: ${m.v||m||"not known"}"><span class="${(m.v||m)==="BIG"?"big":(m.v||m)==="small"?"small":"note"}">${m.v||m||"?"}</span></button></td>`;
+  if(P.huge){let h="";for(let a=0;a<P.o.n;a+=5){const g=marks[shown].slice(a,a+5);h+=`<tr>${g.map((_,j)=>`<th>${letter(a+j)}</th>`).join("")}</tr><tr>${g.map((m,j)=>cell(m,shown,a+j)).join("")}</tr>`}$("notes").innerHTML=h}
+  else $("notes").innerHTML=`<tr><th></th>${x.map((_,i)=>`<th>${letter(i)}</th>`).join("")}</tr>`+marks.map((r,k)=>`<tr><th>${name(k).replace("Output ","Out ")}</th>${r.map((m,i)=>cell(m,k,i)).join("")}</tr>`).join("");
   $("trybox").hidden=!S.list||shut()&&!over;const f=v=>(v||0).toLocaleString("en");
-  $("tries").innerHTML=`<tr><th>${x.map((_,i)=>L[i]).join(" ")}</th>${P.f.map((_,k)=>`<th>${name(k).replace("Output ","Out ")}</th>`).join("")}</tr>`+hist.slice(-12).reverse().map((h,j,a)=>{const b=hist[hist.indexOf(h)-1];return`<tr><td>${h.x.map((d,i)=>h.i===i?`<b>${d}</b>`:d).join(" ")}${h.free?" free":""}</td>${h.o.map((v,k)=>{const d=b?v-b.o[k]:0;return`<td>${f(v)} <span class="note">${b?(d>0?"+":"")+f(d):""}</span></td>`}).join("")}</tr>`}).join("");
+  if(P.huge)$("tries").innerHTML=`<tr><th>Click</th><th>${name(shown)}</th></tr>`+hist.slice(-12).map((h,j,a)=>{const g=hist.length-a.length+j,b=hist[g-1],d=b?h.o[shown]-b.o[shown]:0;return`<tr><td>${h.i===undefined?"start":`${letter(h.i)}: ${b.x[h.i]} to <b>${h.x[h.i]}</b>${h.free?" free":""}`}</td><td>${f(h.o[shown])} <span class="note">${b?(d>0?"+":"")+f(d):""}</span></td></tr>`}).reverse().join("");
+  else $("tries").innerHTML=`<tr><th>${x.map((_,i)=>letter(i)).join(" ")}</th>${P.f.map((_,k)=>`<th>${name(k).replace("Output ","Out ")}</th>`).join("")}</tr>`+hist.slice(-12).reverse().map((h,j,a)=>{const b=hist[hist.indexOf(h)-1];return`<tr><td>${h.x.map((d,i)=>h.i===i?`<b>${d}</b>`:d).join(" ")}${h.free?" free":""}</td>${h.o.map((v,k)=>{const d=b?v-b.o[k]:0;return`<td>${f(v)} <span class="note">${b?(d>0?"+":"")+f(d):""}</span></td>`}).join("")}</tr>`}).join("");
   $("demo").textContent=demo?"Stop":"Play it for me";$("demo").disabled=over||shut()||S.mode==="sort";$("hint").disabled=over||shut();$("air").hidden=$("alert").hidden=$("msg").hidden=S.mode!=="gas";
   document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===S.mode));document.querySelectorAll("[data-level]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.level===S.level));tick()}
 function checkNotes(){
@@ -506,8 +567,8 @@ function tick(){
   if(!over&&nextFree!==null&&s>=nextFree){const near=P.order.find(i=>!locked.has(i));freeN++;wait.shift();nextFree=wait.length&&P.o.n-locked.size>1?nextFree+wait[0]:null;locked.add(near);const d=P.sol[near]-x[near];change(near,d,true)}
   const left=nextFree===null?null:Math.max(0,Math.ceil(nextFree-s));
   if(!over){$("clock").textContent=time((performance.now()-t0)/1000)+", "+clicks+" clicks"+(phone.matches&&left!==null?", bypass in "+left+" s":"")}
-  const big=S.mode==="sort"?["Small or BIG?","Test every box,","then fill in","your notes."]:dead?["Out of","oxygen.","",""]:over?["Access","granted.","",""]:full()&&P.o.n>2&&!S.free?["Value bypasses","are off.","",""]:[`(${locked.size}/${P.o.n}) Values`,"bypassed.",left===null?"":"Next solve in",left===null?"":`${left} seconds.`];
-  el.big.forEach((e,i)=>{if(e.textContent!==big[i]){e.textContent=big[i];e.setAttribute("textLength",Math.max(1,46*big[i].length));e.setAttribute("lengthAdjust","spacingAndGlyphs")}})}
+  const big=S.mode==="sort"?["Small or BIG?","Test every box,","then fill in","your notes."]:dead?["Out of","oxygen.","",""]:over?["Access","granted.","",""]:full()&&P.o.n>2&&!S.free?["Value bypasses","are off.","",""]:full()&&P.o.n===2?["Value bypasses","do not work","with 2 boxes.",""]:full()&&freeN>2?[`(${locked.size}/${P.o.n}) Values`,"bypassed.","Halting solver",""]:[`(${locked.size}/${P.o.n}) Values`,"bypassed.",left===null?"":"Next solve in",left===null?"":`${left} seconds.`];
+  el.big.forEach((e,i)=>{if(e.textContent!==big[i]){e.textContent=big[i];e.setAttribute("textLength",Math.max(1,(P.huge?33:46)*big[i].length));e.setAttribute("lengthAdjust","spacingAndGlyphs")}})}
 function stats(){
   const M={play:"Full hack",end:"Last two boxes",sort:"Small or BIG"},med=a=>{a=[...a].sort((p,q)=>p-q);return a.length?a[Math.floor(a.length/2)]:0};let h="";
   for(const m in M){const rows=[1,2,3,4,5,0].map(l=>{const d=S.done.filter(q=>q.m===m&&q.l===l);if(!d.length)return"";const t=d.map(q=>q.s),own=d.filter(q=>!q.h&&!q.f).map(q=>q.s);
@@ -521,23 +582,29 @@ function tab(t){for(const k of["coach","guide","set","stats"]){$("t-"+k).setAttr
 
 // ---------------------------------------------------------------- controls
 for(const k of["coach","guide","set","stats"])$("t-"+k).onclick=()=>tab(k);
+$("shown").onchange=()=>{shown=+$("shown").value;refresh()};
 $("new").onclick=fresh;$("again").onclick=reset;$("hint").onclick=giveHint;$("demo").onclick=play;$("swap").onclick=switchTank;$("check").onclick=checkNotes;
 $("clear").onclick=()=>{marks=marks.map(r=>r.map(()=>""));$("checked").textContent="";refresh()};
 $("notes").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k,i=+b.dataset.i,v=marks[k][i].v||marks[k][i];marks[k][i]={"":"small",small:"BIG",BIG:""}[v];refresh();$("notes").querySelector(`[data-k="${k}"][data-i="${i}"]`).focus()};
 $("modes").onclick=e=>{const m=e.target.dataset.mode;if(m){S.mode=m;if(m==="gas")S.level=3;save();fresh();tab("coach")}};
 $("levels").onclick=e=>{const l=e.target.dataset.level;if(l!==undefined){S.level=+l;save();fresh();if(!S.level)tab("set")}};
 const bind=(id,key,custom)=>{const e=$("s-"+id),box=e.type==="checkbox";box?e.checked=S[key]:e.value=S[key];e.onchange=()=>{
-  let v=box?e.checked:+e.value;if(e.type==="number"){v=Math.min(+e.max,Math.max(+e.min,v||+e.min));v=e.step==="0.1"?Math.round(v*10)/10:Math.round(v);e.value=v}S[key]=v;if(custom)S.level=0;save();if(custom||key==="zero")fresh();else if(["tanks","cap","rate","live"].includes(key)){if(S.mode==="gas")reset()}else if(key==="free"&&!v&&ready){wait=[];nextFree=null;refresh()}else if(key==="free"||key==="speed")reset();else{draw();refresh()}}};
+  let v=box?e.checked:+e.value;if(e.type==="number"){v=Math.min(e.max?+e.max:999999999,Math.max(+e.min,v||+e.min));v=e.step==="0.1"?Math.round(v*10)/10:Math.round(v);e.value=v}
+  const old=S[key],lv=S.level;S[key]=v;if(custom)S.level=0;
+  if(key==="n"||key==="m"){$("sizemsg").textContent="";try{if(!sizeOk(S.n,S.m))throw 0;fresh();save()}catch(err){S[key]=old;S.level=lv;e.value=old;if(err)$("sizemsg").textContent="That was too much for this browser. Back to the last size.";fresh();tab("set")}return}
+  save();if(custom||key==="zero")fresh();else if(["tanks","cap","rate","live"].includes(key)){if(S.mode==="gas")reset()}else if(key==="free"&&!v&&ready){wait=[];nextFree=null;refresh()}else if(key==="free"||key==="speed")reset();else{draw();refresh()}}};
 [["n","n",1],["m","m",1],["k","k",1],["c","c",1],["q","q",1],["w","w",1],["free","free"],["speed","speed"],["tanks","tanks"],["cap","cap"],["rate","rate"],["live","live"],["intro","intro"],["zero","zero"],["tags","tags"],["wire","wire"],["red","red"],["tips","tips"],["list","list"],["sound","sound"],["vol","vol"],["amb","amb"]].forEach(a=>bind(...a));
 $("load").onclick=()=>{const c=fromCode($("code").value);$("codemsg").textContent=c?"Loaded.":"That is not a puzzle code. It looks like this: 4299900-K3F9ZT";if(c)openCode(c)};
 function openCode(c){
+  if(!sizeOk(c.o.n,c.o.m)){if(!P)fresh();return}
   const lv=[1,2,3,4,5].find(l=>LEVEL[l].n===c.o.n&&LEVEL[l].m===c.o.m&&c.o.k===9&&c.o.c===9&&c.o.q===9&&c.o.w===0);S.level=lv||0;if(S.mode!=="gas")S.mode="play";S.zero=c.o.zero;$("s-zero").checked=S.zero;if(!lv){Object.assign(S,c.o);for(const k of"nmkcqw")$("s-"+k).value=S[k]}save();begin(c.o,c.seed)}
 $("copy").onclick=async()=>{$("code").select();try{await navigator.clipboard.writeText($("code").value)}catch{document.execCommand("copy")}$("codemsg").textContent="Copied."};
 $("wipe").onclick=()=>{if(!sure){$("wipe").textContent="Really delete? Click again";sure=setTimeout(()=>{sure=0;$("wipe").textContent="Delete my progress"},4000);return}clearTimeout(sure);sure=0;$("wipe").textContent="Delete my progress";S.done=[];save();stats()};
 $("console").addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("keydown",e=>{if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toUpperCase(),i=L.indexOf(k);
+document.addEventListener("keydown",e=>{if(e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toUpperCase(),i=k.length===1&&k>="A"&&k<="Z"?k.charCodeAt(0)-65:-1;
   if(k.length===1&&i>=0&&i<P.o.n){if(!demo)change(i,e.shiftKey?-1:1)}else if(k==="N"){buttonSound($("new"));fresh()}else if(k==="R"){buttonSound($("again"));reset()}else if(k==="H"){buttonSound($("hint"));giveHint()}else if(k==="X")switchTank();else if(k==="M")$("s-sound").click()});
 setInterval(tick,200);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>!document.hidden&&junk(),140);
+if(S.level===0&&heavy(S.n,S.m))S.level=3;   // never freeze again at the next visit
 tab("coach");{const c=fromCode(location.hash.slice(1));c?openCode(c):fresh()}
 </script>
 </body>

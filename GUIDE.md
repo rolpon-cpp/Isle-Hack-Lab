@@ -18,6 +18,7 @@ Sweep = left-click box 1 nine times, so that it shows every digit once. Nothing?
 
 - Keep the hack open while you wait: closing it seems to start the timer again (seen once, not tested further).
 - One more free digit at Level 2 or 3 (80 or 100 s later) leaves 1 box: at most 9 clicks.
+- Free digits come at 1:00, 2:20 and 4:00, then the solver halts (Isle wiki). Level 1: none. Level 2: solves itself completely at 4:00. Level 3 stops at 3 of 4, Level 4 at 3 of 5.
 - Level 1 can be very easy: the one we met was just A x B with target 0, so one box at 0 solves it.
 
 ## Way 2: a little thinking (faster)
