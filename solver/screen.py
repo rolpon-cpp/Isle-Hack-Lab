@@ -1,4 +1,5 @@
 # This script was written by Claude Opus 5.6.
+# AI disclaimer: this file was written by an AI model (Claude Opus 5.6 by Anthropic) under the direction of a person. It can contain mistakes and comes without warranty.
 """The real screen and the real mouse on Windows, with nothing but standard Windows functions and the mss package.
 Works with several monitors, any resolution and any display scaling: everything here is in real pixels."""
 import ctypes, os, time

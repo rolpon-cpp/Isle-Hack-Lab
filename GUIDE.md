@@ -67,3 +67,6 @@ A, B are the left boxes, C, D, E the bottom row. Top: A, D, E are BIG, B and C s
 1. Top, BIG boxes: A = 5, D = 2, E = 2 gives -23. Close to -24.
 2. Bottom: D and E cancel out. B one higher than C gives 26. Green.
 3. That step also moves the top from -23 to -24. Green.
+
+---
+*This guide was written with the help of AI (Claude by Anthropic) from hacks that were played for real. It can contain mistakes.*

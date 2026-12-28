@@ -1,4 +1,5 @@
 # This script was written by Claude Opus 5.6.
+# AI disclaimer: this file was written by an AI model (Claude Opus 5.6 by Anthropic) under the direction of a person. It can contain mistakes and comes without warranty.
 """The formula finder on hacks that were played for real, and on readings that once broke it"""
 import itertools, os, sys
 import pytest

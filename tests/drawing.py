@@ -1,4 +1,5 @@
 # This script was written by Claude Opus 5.6.
+# AI disclaimer: this file was written by an AI model (Claude Opus 5.6 by Anthropic) under the direction of a person. It can contain mistakes and comes without warranty.
 """Draws a puzzle like the one in the game, in any size and shape, and reacts to clicks. Has its own clock."""
 import functools, os, sys
 import cv2

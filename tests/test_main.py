@@ -1,4 +1,5 @@
 # This script was written by Claude Opus 5.6.
+# AI disclaimer: this file was written by an AI model (Claude Opus 5.6 by Anthropic) under the direction of a person. It can contain mistakes and comes without warranty.
 """The whole solver against a drawn puzzle: no screen, no mouse, no game"""
 import sys
 import pytest

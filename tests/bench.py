@@ -1,4 +1,5 @@
 # This script was written by Claude Opus 5.6.
+# AI disclaimer: this file was written by an AI model (Claude Opus 5.6 by Anthropic) under the direction of a person. It can contain mistakes and comes without warranty.
 """python tests/bench.py [number of made-up hacks]: plays real hacks that are written down here and made-up ones, no screen, no mouse"""
 import os, random, statistics as st, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "solver"))

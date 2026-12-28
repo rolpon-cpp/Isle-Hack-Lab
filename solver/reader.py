@@ -1,4 +1,5 @@
 # This script was written by Claude Opus 5.6.
+# AI disclaimer: this file was written by an AI model (Claude Opus 5.6 by Anthropic) under the direction of a person. It can contain mistakes and comes without warranty.
 """Finds the hacking puzzle in a picture (BGR) and reads its numbers.
 
 Nothing depends on the resolution, the window size or the shape of the screen: the boxes are found by what they look like

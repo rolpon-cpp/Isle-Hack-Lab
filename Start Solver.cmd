@@ -1,5 +1,6 @@
 @echo off
 rem This script was written by Claude Opus 5.6.
+rem AI disclaimer: this file was written by an AI model (Claude Opus 5.6 by Anthropic) under the direction of a person. It can contain mistakes and comes without warranty.
 title Isle Hack Lab
 cd /d "%~dp0"
 if exist ".venv\ready.txt" goto run

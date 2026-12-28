@@ -1,4 +1,5 @@
 # This script was written by Claude Opus 5.6.
+# AI disclaimer: this file was written by an AI model (Claude Opus 5.6 by Anthropic) under the direction of a person. It can contain mistakes and comes without warranty.
 """Solves the hacking puzzle that is open on the screen.
 
   python solver/main.py              wait: F8 in the game solves the open puzzle (this is what the .cmd file starts)

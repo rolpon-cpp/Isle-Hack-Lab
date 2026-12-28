@@ -1,4 +1,5 @@
 # This script was written by Claude Opus 5.6.
+# AI disclaimer: this file was written by an AI model (Claude Opus 5.6 by Anthropic) under the direction of a person. It can contain mistakes and comes without warranty.
 """Finds the hidden formulas of an Isle hack from readings and says which digits solve it.
 
 Every formula seen so far is a chain of layers around each other, each input in exactly one layer:
