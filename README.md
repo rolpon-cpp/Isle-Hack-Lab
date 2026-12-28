@@ -30,10 +30,11 @@ Doors and crates in Isle are locked with a puzzle called **Unknown Sequence**: a
 
 | Exercise | Purpose |
 |---|---|
-| **Full hack** | Random puzzles of Levels 1 to 4 as in the game, or with custom settings |
+| **Full hack** | Random puzzles of Levels 1 to 4 as in the game, or custom ones with up to 10 inputs and 6 outputs |
+| **SUPER HARD** | 7 inputs and 4 outputs. Not in the game, and not fair |
 | **Small or BIG** | Trains the most important step: identifying what each box does |
 | **Last two boxes** | Trains a fast finish |
-| **Gas door** | The security door of the lab, with one to three oxygen tanks and gas already flowing in |
+| **Gas door** | The security door of the lab, with one to three oxygen tanks and gas already flowing in. Oxygen, health and timing follow a recording of the real game. Switching tanks restarts the console with new random digits, so you have to remember yours |
 
 **Features**
 - A coach that explains what your last clicks reveal, and hints that range from a small nudge to the full formula.

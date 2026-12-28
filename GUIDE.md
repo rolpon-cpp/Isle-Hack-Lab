@@ -44,15 +44,25 @@ A box can be small for one output and BIG for the other. Choose its digit for th
 | The number is close, but no small box can fix it | wrong combination: change a BIG box |
 
 ## The security door of the lab (sleeping gas)
-The gas starts when you start to hack. According to a guide from January 2025 a full oxygen tank lasts a little over 100 seconds there, and you can carry three. Not checked in the current game.
+Measured in one recording of the game (28 December 2026):
 
-| Full tanks | Time | Meaning |
-|---|---|---|
-| 1 | about 1:40 | enough for a quick Level 3 hack, not for a bad one |
-| 2 | about 3:20 | the safe choice: after the second bypass (2:20) you can still sweep |
-| 3 | about 5:00 | plenty |
+| | |
+|---|---|
+| Gas starts | when the puzzle is complete, about 5 seconds after you open the hack |
+| Full tank | 1,000 oxygen, 5 less about every 0.53 s: lasts 1:46 |
+| Without oxygen | about 1.5% health a second: 66 seconds from full health to death |
+| Lost health | did not come back within 1:46 |
+| Switching tanks | about 8 seconds until the hack is ready again. The damage is tiny (below 1%), the restart is what hurts |
+| After a switch | new random digits, no free digits, bypass timer from 60. Formula and targets stay the same |
 
-1. Until 1:00 hack normally. 2. First bypass: finish it. 3. Not solved at 2:20: stop thinking and sweep. 4. Leave before the oxygen is gone: the door keeps its solution, write down what you know and come back.
+**An empty tank is not the end, and switching costs you the hack.** What you remember is still right after it.
+
+1. Until 1:00 hack normally and write down which boxes are small or BIG.
+2. At 1:00 the game fills in one digit. Try to finish with it.
+3. Tank empty at 1:46 and nearly done? Finish first: switching costs more time than health.
+4. The second free digit comes at 2:20, with about half of your health left. Then sweep the last two boxes for about 30 seconds, not longer.
+5. Not nearly done at 1:46? Remember your digits, above all the free one, and switch tanks. Enter them right away.
+6. Leave in time: the door keeps its solution. Come back with what you know.
 
 Practice it with "Gas door" in `practice.html`. The slowest of ten times counts, not the best one.
 
