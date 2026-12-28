@@ -316,7 +316,13 @@ class Solver:
         fixed = {i: self.b.x[i] for i in self.b.locked}      # filled in by the game, perhaps before this input was ever tested
         self.fits = [formulas(self.seen, k) or self.short(k) or (formulas(self.seen, k, fixed=fixed) if fixed else [])
                      for k in range(len(self.b.targets))]
-        self.fit_time += time.perf_counter() - t
+        t = time.perf_counter() - t
+        self.fit_time += t
+        self.say(f"THINK  {len(self.seen)} different readings so far, searched {t * 1000:.0f} ms")
+        for k, fits in enumerate(self.fits):
+            self.say(f"       out{k + 1}: " + (f"{len(fits)}{' or more' if len(fits) >= 12 else ''} formula{'s' * (len(fits) != 1)} fit" if fits else "no formula fits yet, more tests needed"))
+            for _, f, _ in fits[:3]:         # simplest first
+                self.say(f"          {f.text(self.names)}")
         return all(self.fits)
 
     def short(self, k):
@@ -352,6 +358,8 @@ class Solver:
             if self.round > 2:               # the first rounds only show digits close to the start: go where nothing is known
                 new = {e: sum(self.b.x[:i] + ((x + e * k) % 10,) + self.b.x[i + 1:] not in self.seen for k in (1, 2, 3)) for e in (1, -1)}
                 d = max(new, key=lambda e: (new[e], e == d))
+            if not self.done():
+                self.say(f"TEST   what does box {self.names[i]} do? (round {self.round})")
             for _ in range(2 if self.round < 3 else 3):
                 if self.done() or i in self.b.locked:
                     break
@@ -374,8 +382,10 @@ class Solver:
                 self.probe()
                 continue
             goal, c, many = g
-            self.say(f"after {self.clicks} clicks: " + ", ".join(f"out{k + 1} = {f[1].text(self.names)}" for k, f in enumerate(c))
-                     + f"; {many} solution{'s' * (many != 1)}, going to {' '.join(map(str, goal))}")
+            for k, f in enumerate(c):
+                self.say(f"USE    out{k + 1} = {f[1].text(self.names)} = {self.b.targets[k]}")
+            self.say(f"PLAN   {many} of {10 ** len(goal)} combinations solve{'s' * (many == 1)} it. Nearest: "
+                     + " ".join(f"{self.names[i]}={v}" for i, v in enumerate(goal)) + f", {sum(abs(way(a, b)) for a, b in zip(self.b.x, goal))} clicks away")
             before = self.clicks
             wrong = False
             for i in sorted(range(len(goal)), key=lambda i: abs(way(self.b.x[i], goal[i]))):
@@ -386,7 +396,7 @@ class Solver:
                 if wrong or self.done():
                     break
             if wrong:
-                self.say("a number was not as predicted (or the game filled one in), thinking again")
+                self.say("CHECK  a number was not as predicted (or the game filled one in), thinking again")
             elif not self.done() and self.clicks == before:
                 self.probe()
         return True
